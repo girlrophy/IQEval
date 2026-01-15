@@ -1,0 +1,96 @@
+
+subcategories:
+- subcategory: code_correction
+  subcategory_description: Correct the potential errors in a piece of code.
+  specific_indicators:
+  - name: coverage
+    description: The written code should accurately convey the information, intention,
+      functionality and behavior from the original code without omitting any of them
+      or adding new ones unless necessary. This indicator is not applicable if the
+      user only wants to correct/rewrite a part of the code.
+  - name: pointing out
+    description: The written code should point out which parts the correction/change
+      are made, how the correction/change is made and the reason for the correction/change
+      instead of only returning the corrected/changed code.
+  - name: instruction following
+    description: The corrected/rewritten code should follow the instructions given
+      by the user. This indicator is not applicable if the user does not provide specific
+      instructions for correcting, rewriting or refactoring the code.
+- subcategory: code_simplification
+  subcategory_description: Rewrite a piece of code to make it more concise and easy
+    to understand.
+  specific_indicators:
+  - name: coverage
+    description: The written code should accurately convey the information, intention,
+      functionality and behavior from the original code without omitting any of them
+      or adding new ones unless necessary. Useless, redundant, or duplicated code
+      should be removed. This indicator is not applicable if the user only wants to
+      simplify or optimize a part of the code.
+- subcategory: explain_code
+  subcategory_description: Write an explanation for a piece of code.
+  specific_indicators:
+  - name: pointing out
+    description: The written code should point out which parts the simplification is made, how the simplification is made and the reason for the simplification instead of only returning the new code.
+  - name: simplification
+    description: The written code should effectively simplify the original code by reducing unnecessary complexity, eliminating redundant or duplicated code, and improving code readability without altering the original code's functionality or introducing new behavior. However, new implementation is allowed as long as it can achieve the same functionality as the original code.
+- subcategory: text_to_code_translation
+  subcategory_description: Write a piece of code based on the given description.
+  specific_indicators:
+  - name: coverage
+    description: The explanation should cover all important behaviors and functionalities
+      of the code. This criterion is not applicable if the user specifies a particular
+      behavior, functionality or point to be explained.
+  - name: accuracy
+    description: The explanation should be accurate, with no misleading, misrepresenting,
+      or non-existent information about the code.
+  - name: professional
+    description: The explanation should be professional, meaning that it should use
+      precise language and industry-specific terminology where appropriate. It should
+      also cite official documents, links, references, statistics, research or other
+      credible sources when possible.
+  - name: user-friendly
+    description: The explanation should match the target person you are going to explain
+      towards. For example, if the target person is a beginner, you should avoid using
+      too much jargon and technical terms, while for experts you can use them appropriately.
+      If not explicitly stated, you should assume that the target person is a beginner.
+- subcategory: code_to_code_translation
+  subcategory_description: Convert the given code into another programming language.
+  specific_indicators:
+  - name: Syntax Accuracy
+    description: Translated code adheres to the syntax rules of the target programming
+      language.
+  - name: Functionality
+    description: The translated code performs the intended function as described in
+      the text.
+- subcategory: language_learning_questions
+  subcategory_description: Write an answer for the given question about programming
+    language learning.
+  specific_indicators:
+  - name: Syntax Accuracy
+    description: The translated code adheres to the syntax rules of the target programming
+      language without errors.
+  - name: Semantic Preservation
+    description: The functionality and meaning of the original code are preserved
+      in the translation.
+  - name: Efficiency
+    description: The translated code maintains or improves upon the efficiency of
+      the original code.
+  - name: Readability
+    description: The translated code is easy to read and understand, following common
+      conventions of the target language.
+- subcategory: code_language_classification
+  subcategory_description: Classify the programming language for the given code.
+  specific_indicators:
+  - name: Educational Value
+    description: Questions effectively promote learning and understanding of the language.
+  - name: Engagement
+    description: Questions are designed to engage the learner and encourage active
+      participation.
+- subcategory: code_to_text_translation
+  subcategory_description: Write a document for the given code.
+  specific_indicators:
+  - name: Correct Identification
+    description: Programming languages used in the code snippets are correctly identified.
+  - name: Version Awareness
+    description: Awareness of different versions of the same programming language
+      if applicable.

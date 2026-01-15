@@ -1,0 +1,38 @@
+
+subcategories:
+- subcategory: title_generation
+  subcategory_description: Generate a title for the given text or based on a description
+    of the work.
+  specific_indicators:
+  - name: Data Integrity
+    description: Extracted data from tables is complete and unaltered.
+  - name: Structure Preservation
+    description: The structure of the table is maintained in the extraction process.
+- subcategory: text_summarization
+  subcategory_description: Write a summary for a piece of text.
+  specific_indicators:
+  - name: style
+    description: |
+      For different kinds of text (e.g., news, blog, academic paper, etc.), the writing style of the generated title should be appropriate. You should clearly identify the type of text and the user's requirements. For example, if the text is a news article, the title should be short and concise, and it should be written in a journalistic style. If the text is a blog post, the title should be catchy and interesting, and it should be written in a casual style. If the text is an academic paper, the title should be formal and professional, and it should be written in an academic style.
+  - name: attractiveness
+    description: The generated title should be as attractive to readers as possible while ensuring relevance and accuracy.
+  - name: accuracy
+    description: |
+      The generated title should be accurate, with no misleading, misrepresenting, or non-existent information for title used for summarization. This criterion is not applicable if the title is not used for summarization only.
+  - name: structure
+    description: A good practice is to first give your generated title explicitly, followed by some explanation or reasons to show why you think this title is appropriate.
+- subcategory: note_summarization
+  subcategory_description: Write a note to summarize a piece of text.
+  specific_indicators:
+  - name: core idea capturing
+    description: The written summary should effectively capture and convey all and
+      only the core ideas from its source text.
+  - name: faithfulness to source text
+    description: All information conveyed in the written summary should faithfully
+      represent the source text without introducing any fabricated content not present
+      in it.
+  - name: semantic content coverage
+    description: The written summary should comprehensively cover the semantic content
+      units from the reference text, ensuring a thorough representation.
+  - name: conciseness
+    description: The written summary should be as brief and concise as possible.

@@ -1,0 +1,49 @@
+
+subcategories:
+- subcategory: natural_language_learning_tutor
+  subcategory_description: Write an answer for the given question about natural language
+    learning.
+  specific_indicators:
+  - name: Accuracy
+    description: The information and guidance provided are accurate and error-free.
+  - name: Clarity of Explanation
+    description: Concepts and rules are explained in a way that is easy to understand.
+- subcategory: exam_problem_solving_tutor
+  subcategory_description: Solve a science, technology or engineering exam question
+    like fill-in-the-blank, multiple choice, true/false, matching, ordering, problem
+    soving, etc.
+  specific_indicators:
+  - name: Completeness of Solution Steps
+    description: All necessary steps from problem to solution are fully demonstrated.
+  - name: Correctness
+    description: The solutions provided are correct without errors.
+  - name: Efficiency
+    description: Solutions are given within a reasonable time frame without unnecessary
+      steps.
+- subcategory: ml_ai_language_model_tutor
+  subcategory_description: Write an answer for the given question about machine learning,
+    artificial intelligence or language model
+  specific_indicators:
+  - name: Depth of Theory
+    description: Demonstrates a deep understanding of models and algorithms, capable
+      of explaining complex concepts.
+  - name: Practical Application
+    description: Provides real-world cases or code snippets showing how theoretical
+      knowledge can be applied.
+- subcategory: math puzzles
+  subcategory_description: Write an answer with the step-by-step reasoning process
+    for a math question.
+  specific_indicators:
+  - name: Innovativeness
+    description: Puzzle design is creative and stimulating for thought.
+  - name: Appropriate Difficulty
+    description: The puzzle's difficulty level is suitable for the target audience, being challenging yet solvable.
+- subcategory: fill_in_the_blank
+  subcategory_description: Complete the missing parts with the most appropriate words
+    to make the text coherent and meaningful.
+  specific_indicators:
+  - name: Reasonable Clues
+    description: Hints lead users to the right answer without being too obvious.
+  - name: Coverage of Knowledge Points
+    description: Fill-in-the-blank questions cover important knowledge points beneficial
+      for learning and review.

@@ -1,0 +1,192 @@
+- name: Technology
+  description: Covers advancements in computing, software, hardware, and digital innovation.
+- name: Healthcare
+  description: Focuses on medical practices, patient care, and health services.
+- name: Finance
+  description: Involves money management, investments, and financial services.
+- name: Education
+  description: Addresses teaching methods, learning resources, and academic research.
+- name: Entertainment
+  description: Includes movies, music, gaming, and other forms of amusement.
+- name: Science
+  description: Explores natural, physical, and social sciences.
+- name: Business
+  description: Covers management, marketing, and corporate strategies.
+- name: Environment
+  description: Concerns ecological issues, sustainability, and natural resources.
+- name: Politics
+  description: Involves governance, public policy, and political processes.
+- name: Sports
+  description: Focuses on athletic competitions, fitness, and sports culture.
+- name: Art
+  description: Encompasses visual arts, performing arts, and creative expressions.
+- name: Law
+  description: Deals with legal systems, regulations, and justice.
+- name: Media
+  description: Includes journalism, broadcasting, and digital media.
+- name: Agriculture
+  description: Concerns farming practices, crop production, and food systems.
+- name: Transportation
+  description: Involves logistics, public transit, and vehicle technologies.
+- name: Manufacturing
+  description: Covers production processes, industrial goods, and supply chains.
+- name: Real Estate
+  description: Involves property management, housing, and land development.
+- name: Energy
+  description: Focuses on power generation, renewable sources, and energy efficiency.
+- name: Retail
+  description: Covers sales, customer service, and consumer goods.
+- name: Tourism
+  description: Involves travel, hospitality, and cultural experiences.
+- name: Telecommunications
+  description: Covers communication networks, mobile services, and data transmission.
+- name: Construction
+  description: Involves building projects, infrastructure, and architectural design.
+- name: Consulting
+  description: Provides expert advice on various business and industry issues.
+- name: Human Resources
+  description: Focuses on workforce management, recruitment, and employee relations.
+- name: Marketing
+  description: Involves brand promotion, advertising, and market research.
+- name: Information Security
+  description: Focuses on protecting data, networks, and digital assets.
+- name: Customer Service
+  description: Involves client support, complaint resolution, and user satisfaction.
+- name: E-commerce
+  description: Covers online retail, digital transactions, and e-business models.
+- name: Nonprofit
+  description: Focuses on charitable activities, social causes, and community services.
+- name: Government
+  description: Involves public administration, policy implementation, and civic services.
+- name: Aerospace
+  description: Covers aviation, space exploration, and related technologies.
+- name: Automotive
+  description: Involves vehicles, automotive engineering, and transportation systems.
+- name: Food and Beverage
+  description: Focuses on culinary arts, food production, and dining experiences.
+- name: Personal Development
+  description: Involves self-improvement, career growth, and life skills.
+- name: Social Media
+  description: Covers online platforms, social networking, and digital communication.
+- name: Gaming
+  description: Involves video games, game development, and interactive media.
+- name: Fashion
+  description: Focuses on clothing, style trends, and fashion design.
+- name: Personal Finance
+  description: Involves budgeting, saving, and personal money management.
+- name: Home Improvement
+  description: Covers home repairs, renovations, and interior design.
+- name: Pet Care
+  description: Involves pet health, grooming, and animal welfare.
+- name: DIY and Crafts
+  description: Focuses on do-it-yourself projects and creative handiwork.
+- name: Hobbies and Leisure
+  description: Involves recreational activities, pastimes, and personal interests.
+- name: Technology Education
+  description: Covers learning resources and training in tech fields.
+- name: Health and Wellness
+  description: Focuses on fitness, nutrition, and overall well-being.
+- name: Automotive Repair
+  description: Involves vehicle maintenance and repair services.
+- name: Digital Marketing
+  description: Covers online advertising, SEO, and social media marketing.
+- name: Cybersecurity
+  description: Focuses on protecting digital systems from cyber threats.
+- name: Data Science
+  description: Involves data analysis, machine learning, and AI applications.
+- name: Blockchain
+  description: Covers decentralized technologies and cryptocurrency.
+- name: Virtual Reality
+  description: Involves immersive digital experiences and VR applications.
+- name: Augmented Reality
+  description: Focuses on enhancing real-world experiences with digital overlays.
+- name: Internet of Things
+  description: Covers connected devices and smart home technologies.
+- name: Renewable Energy
+  description: Involves solar, wind, and other sustainable power sources.
+- name: Biotechnology
+  description: Focuses on biological processes for medical and industrial applications.
+- name: Nanotechnology
+  description: Involves manipulating materials at the atomic and molecular scale.
+- name: Quantum Computing
+  description: Covers advanced computing using quantum mechanics principles.
+- name: Space Exploration
+  description: Focuses on missions, research, and technologies for exploring outer space.
+- name: Marine Biology
+  description: Involves studying marine life, ecosystems, and ocean sciences.
+- name: Forensic Science
+  description: Covers techniques for solving crimes using scientific methods.
+- name: Linguistics
+  description: Focuses on the study of language, its structure, and usage.
+- name: Psychology
+  description: Involves the study of human behavior and mental processes.
+- name: Sociology
+  description: Covers the study of society, social behavior, and human groups.
+- name: Anthropology
+  description: Focuses on the study of human cultures, societies, and evolution.
+- name: Economics
+  description: Involves the study of production, distribution, and consumption of goods and services.
+- name: Political Science
+  description: Covers the study of government, political systems, and public policies.
+- name: History
+  description: Focuses on the study of past events and their impact on the present.
+- name: Philosophy
+  description: Involves the study of fundamental questions about existence, knowledge, and ethics.
+- name: Religious Studies
+  description: Covers the study of religious beliefs, practices, and institutions.
+- name: Architecture
+  description: Focuses on the design and construction of buildings and structures.
+- name: Graphic Design
+  description: Involves creating visual content for communication and branding.
+- name: Photography
+  description: Covers capturing and processing images to convey messages.
+- name: Film Production
+  description: Focuses on creating movies, documentaries, and video content.
+- name: Music Production
+  description: Involves composing, recording, and producing music.
+- name: Theater
+  description: Covers live performances, acting, and stage productions.
+- name: Dance
+  description: Focuses on expressive movement and choreography.
+- name: Fine Arts
+  description: Involves painting, sculpture, and other traditional art forms.
+- name: Culinary Arts
+  description: Covers cooking techniques, food preparation, and gastronomy.
+- name: Interior Design
+  description: Focuses on enhancing the interior of buildings for aesthetics and functionality.
+- name: Landscape Design
+  description: Involves planning and arranging outdoor spaces and gardens.
+- name: Urban Planning
+  description: Covers designing and managing urban environments and infrastructure.
+- name: Industrial Design
+  description: Focuses on creating products and systems for mass production.
+- name: Product Design
+  description: Involves designing consumer products for usability and appeal.
+- name: Fashion Design
+  description: Covers creating clothing and accessories for style and function.
+- name: Textile Design
+  description: Focuses on designing fabrics and materials for various applications.
+- name: Graphic Novels
+  description: Involves storytelling through sequential art and illustrations.
+- name: Animation
+  description: Covers creating moving images through drawing, modeling, and computer graphics.
+- name: Game Design
+  description: Focuses on creating interactive games and gameplay mechanics.
+- name: User Experience Design
+  description: Involves designing products and services for optimal user satisfaction.
+- name: User Interface Design
+  description: Covers designing the visual and interactive elements of software and websites.
+- name: Interaction Design
+  description: Focuses on creating engaging and intuitive user interactions.
+- name: Service Design
+  description: Involves designing and improving service experiences for customers.
+- name: Experience Design
+  description: Covers designing holistic experiences that combine multiple elements.
+- name: Content Creation
+  description: Involves producing written, visual, and multimedia content for various platforms.
+- name: Content Strategy
+  description: Focuses on planning and managing content to meet business goals.
+- name: Content Marketing
+  description: Covers promoting products and services through valuable content.
+- name: Copywriting
+  description: Involves writing persuasive and engaging text for marketing and communication.

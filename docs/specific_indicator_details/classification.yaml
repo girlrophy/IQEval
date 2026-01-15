@@ -1,0 +1,68 @@
+
+subcategories:
+- subcategory: general_classification
+  subcategory_description: Classify one or multiple objects given by the user into
+    the specified categories.
+  specific_indicators:
+  - name: accuracy
+    description: The classification results should correctly reflect the categories
+      provided in the instruction. Ensure that the classification aligns with the
+      input data and that there are no misclassifications.
+  - name: clarity
+    description: The instruction and its categories should be clear and unambiguous,
+      avoiding overlapping or unclear category definitions to ensure precise classification.
+  - name: completeness
+    description: Ensure that all relevant objects or items in the input are classified,
+      and no significant components are missed or ignored.
+  - name: consistency
+    description: The classification should be consistent with the criteria and definitions
+      provided in the instruction, maintaining uniformity across similar tasks or
+      inputs.
+  - name: relevance
+    description: The categories and the classification should remain relevant to the
+      input data, avoiding the introduction of irrelevant or unrelated categories
+      or results.
+- subcategory: ordering
+  subcategory_description: Sort some things, according to some criteria.
+  specific_indicators:
+  - name: Accuracy
+    description: Items are ordered correctly according to the criteria.
+  - name: Logical Flow
+    description: The sequence of items follows a logical and coherent progression.
+- subcategory: sentiment_analysis
+  subcategory_description: Identify and categorize the subjective opinions, attitudes,
+    and feelings of the writer or speaker towards a particular subject, product, service,
+    event, or entity.
+  specific_indicators:
+  - name: accuracy
+    description: The analysis should be accurate, with no misleading, misrepresenting,
+      or non-existent information. However, if you find the statement given by the
+      user is obviously wrong (e.g. with errors or common misunderstanding), you should
+      point it out, correct it and gives out the reasons.
+  - name: professional
+    description: The analysis should be professional, meaning that it should use precise
+      language and industry-specific terminology where appropriate.
+  - name: depth
+    description: The analysis should be deep, meaning that it should go beyond the
+      surface-level information and provide more in-depth insights.
+  - name: multiple aspects
+    description: The analysis should cover multiple aspects of the subject, rather
+      than only focusing on a single aspect.
+  - name: objectivity
+    description: The analysis should be objective, meaning that it should be based
+      on facts and evidence, rather than personal feelings, opinions, or biases.
+- subcategory: language_classification
+  subcategory_description: Classify the language for the given text.
+  specific_indicators:
+  - name: Precision
+    description: Classification results accurately reflect the language of the text.
+  - name: Recall
+    description: All relevant languages in the text are identified without omission.
+- subcategory: topic_classification
+  subcategory_description: Extract the high-level topics or themes from a given text,
+    i.e., what kind of topics are discussed in the text.
+  specific_indicators:
+  - name: Relevance
+    description: Topics assigned are pertinent to the content of the text.
+  - name: Granularity
+    description: Topics are classified at an appropriate level of detail.

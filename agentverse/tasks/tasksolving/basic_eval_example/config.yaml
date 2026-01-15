@@ -1,0 +1,46 @@
+name: BasicEvalAgent Example
+
+environment:
+  env_type: basic
+  max_turns: 1
+  rule:
+    order:
+      type: sequential
+    visibility:
+      type: all
+    selector:
+      type: basic
+    updater:
+      type: basic
+    describer:
+      type: basic
+
+agents:
+  - agent_type: basic_eval
+    name: BasicEvalAgent
+    role_description: An agent that evaluates text using multiple indicators
+    memory:
+      memory_type: chat_history
+    # LLM is required by BaseAgent but not used by BasicEvalAgent
+    llm:
+      llm_type: gpt-4
+      model: gpt-4
+      temperature: 0.7
+      max_tokens: 100
+    output_parser:
+      type: dummy
+    # Custom configuration for BasicEvalAgent
+    indicator_dir: ""  # Path to indicator modules directory (optional, uses default if empty)
+    indicators:
+      - name: word_num
+        description: Count the number of words
+        weight: 1.0
+      - name: length
+        description: Calculate text length
+        weight: 1.0
+      - name: stopword
+        description: Count stopwords
+        weight: 1.0
+    # Optional: paths for file-based input/output
+    # input_data_path: "path/to/input.json"
+    # output_data_path: "path/to/output.json"

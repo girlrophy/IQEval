@@ -1,0 +1,36 @@
+general_indicators:
+- name: char_rep
+  description: Character-level repetition rate. This indicator measures how often
+    a single character is repeated in the text. A higher repetition rate may indicate
+    redundancy or specific patterns in the text.
+- name: word_rep
+  description: Word-level repetition rate. This indicator measures the frequency of
+    repeated words in the text. High word repetition rates may indicate redundancy
+    or style selection.
+- name: length
+  description: The text size. This indicator is the total number of characters in
+    a text and provides a basic measure of text size.
+- name: PPL
+  description: Perplexity. This indicator measures the ability of a language model
+    to predict a piece of text. A lower PPL indicates a more fluent and natural text,
+    that is, the exponential average negative log-likelihood of the next word in the
+    sequence.
+- name: IFD
+  description: Instruction following difficulty. This indicator measures how easy
+    the instructions are to follow. This includes checking that the steps are logically
+    coherent and clearly explained.
+- name: avg_linelength
+  description: Average line length. This indicator computes the average length of
+    the lines in a given text. Useful for formatting purposes, making sure text fits
+    a certain width limit, or analyzing writing style.
+- name: MTLD
+  description: Lexical diversity in text. This indicator measures the average type-token
+    ratio and is used as a statistical measure to evaluate the lexical diversity of
+    a text, with higher MTLD values implying a richer vocabulary.
+- name: word_num
+  description: Number of words. This indicator returns the total number of words in
+    the text as a basic metric to evaluate the volume of the text.
+- name: stopword
+  description: Proportion of stop words. This indicator calculates the proportion of stop words (common words such as 'the' and 'is') in the text. Stop words are usually of less semantic value but useful in some types of analysis.
+- name: alphanumeric_ratio
+  description: Proportion of alphanumeric characters to total characters, useful for detecting patterns or anomalies in datasets expected to contain alphanumeric content.

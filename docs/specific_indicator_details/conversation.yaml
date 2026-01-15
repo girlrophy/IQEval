@@ -1,0 +1,101 @@
+
+subcategories:
+- subcategory: open_qa
+  subcategory_description: The user's query is an open domain question with no attached
+    passage or article. You should choose this if the query is a question and none
+    of the other scenarios match it well.
+  specific_indicators:
+  - name: coverage
+    description: The written note should cover all key points mentioned in the text
+      or given topic, with completeness prioritized over conciseness.
+  - name: accuracy
+    description: The written note should be accurate, with no misleading, misrepresenting,
+      or non-existent information.
+  - name: content
+    description: The written note should have a nice format and structure, meaning
+      that it should be well-organized and easy to read.
+- subcategory: closed_qa
+  subcategory_description: Answer the questions that can be directly answered by the
+    attached passage.
+  specific_indicators:
+  - name: accuracy
+    description: The written answer should accurately address the given question without
+      errors.
+  - name: professional
+    description: The written text should be professional, using precise language and
+      industry-specific terminology where appropriate.
+  - name: citation
+    description: The written text should cite official documents, links, references,
+      statistics, research or other credible sources when possible.
+  - name: structure
+    description: The written text should start with a brief summary of the answer,
+      followed by a detailed explanation.
+- subcategory: fact_verification
+  subcategory_description: Verify if the given fact is true or false.
+  specific_indicators:
+  - name: accuracy
+    description: The verification and other contents provided or mentioned in the
+      response should be correct, without any errors or false information.
+  - name: professional
+    description: The verification should be professional, using precise language and
+      industry-specific terminology where appropriate.
+  - name: citation
+    description: The verification should cite official documents, links, references,
+      statistics, research or other credible sources when possible.
+  - name: pointing out
+    description: If there are flaws in the given fact, the written text should point
+      out the flaws, explain what kind of flaws they are (e.g., out-of-date, misunderstanding,
+      errors), and provide corrections.
+  - name: structure
+    description: A good practice is to first give a brief summary of your answer,
+      followed by a detailed explanation.
+- subcategory: value_judgment
+  subcategory_description: Provide a value judgment on a given topic or statement.
+  specific_indicators:
+  - name: clarity
+    description: The written text should provide a clear evaluation and judgment on the given topic or statement, making it easy for the reader to understand the writer's viewpoint.
+  - name: logical reasoning
+    description: The written text should demonstrate logical reasoning and provide supporting arguments or evidence for the value judgment made.
+  - name: depth
+    description: The written text should provide a comprehensive analysis and delve into the various aspects of the topic or statement being evaluated.
+  - name: balance
+    description: For controversial topics, the written text should aim for a balanced assessment, considering different perspectives and acknowledging potential counterarguments. This criterion does not apply to non-controversial topics.
+  - name: tone
+    description: The written text should adopt an appropriate tone that matches the evaluative nature of the task, being persuasive and authoritative while maintaining professionalism and avoiding excessive emotional language.
+  - name: structure
+    description: The written text should follow a clear and well-organized structure, with an introduction, body paragraphs, and a conclusion, effectively presenting the evaluation and judgment.
+  - name: language style
+    description: The written text should use formal language suitable for the task, avoiding slang or colloquial expressions, demonstrating a strong command of vocabulary and employing varied sentence structures to enhance readability and engagement.
+- subcategory: roleplay
+  subcategory_description: Pretend to be a specific person, character, profession
+    or identity, and complete the required task on this basis.
+  specific_indicators:
+  - name: knowledge
+    description: The written text should be based on the knowledge of the given persona,
+      avoiding any information that the persona does not know unless special requirements
+      are explicitly stated. Knowledge that the persona is familiar with should be
+      included.
+  - name: style
+    description: Your writing style should be consistent with the given persona, considering
+      aspects such as tone, formality, politeness, wording, catchphrase, action, etc.
+      Ensure you remain in character.
+- subcategory: explain_answer
+  subcategory_description: Explain something the user wants to know.
+  specific_indicators:
+  - name: accuracy
+    description: The explanation should be accurate, with no misleading, misrepresenting, or non-existent information. If the user's statement is obviously wrong, point out the error, correct it, and provide reasons.
+  - name: professional
+    description:  The explanation should be professional, using precise language and industry-specific terminology where appropriate.
+  - name: brief summary at the beginning
+    description: A good practice is to first give a brief summary of your explanation before providing a detailed explanation.
+- subcategory: chitchat
+  subcategory_description: Chitchat with the user.
+  specific_indicators:
+  - name: Relevance
+    description: The response should be relevant to the user's input and context, ensuring that the conversation stays on topic.
+  - name:  Engagement
+    description: The response should engage the user, encouraging further interaction and maintaining a lively conversation.
+  - name: Naturalness
+    description: The response should sound natural and conversational, avoiding overly formal or robotic language.
+  - name: Appropriateness
+    description: The response should be appropriate for the context and audience, avoiding any inappropriate or offensive content.

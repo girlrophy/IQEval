@@ -1,0 +1,161 @@
+name: Multi-Stage Instruction Evaluation
+
+environment:
+  env_type: multi_stage_eval
+  max_turns: 5
+  rule:
+    order:
+      type: sequential
+    visibility:
+      type: all
+    selector:
+      type: basic
+    updater:
+      type: basic
+    describer:
+      type: basic
+
+agents:
+  # Planning Agent
+  - agent_type: planner
+    name: PlannerAgent
+    role_description: You are a planning agent responsible for designing evaluation chains for instructions.
+    memory:
+      memory_type: chat_history
+    llm:
+      llm_type: gpt-4
+      model: gpt-4
+      temperature: 0.7
+      max_tokens: 2000
+    output_parser:
+      type: dummy
+    general_indicator_yaml: "my_docs/general_indicator_details.yaml"
+    specific_indicator_dir: "my_docs/specific_indicator_details"
+    domain_yaml: "my_docs/domain_details.yaml"
+    use_openai_client: false
+
+  # Basic Evaluation Agent
+  - agent_type: basic_eval
+    name: BasicEvalAgent
+    role_description: You are a basic evaluation agent that evaluates text using statistical and model-based indicators.
+    memory:
+      memory_type: chat_history
+    llm:
+      llm_type: gpt-4
+      model: gpt-4
+      temperature: 0.7
+      max_tokens: 100
+    output_parser:
+      type: dummy
+    indicator_dir: "my_BasicEvalAgent"
+    indicators: []  # Will be set by planner
+
+  # Model Evaluation Agents
+  - agent_type: eval_agent
+    name: EvalAgent1
+    role_description: You are an evaluation agent focusing on coverage, completeness, recall, and depth.
+    agent_id: EvalAgent1
+    memory:
+      memory_type: chat_history
+    llm:
+      llm_type: gpt-4
+      model: gpt-4
+      temperature: 0.7
+      max_tokens: 500
+    output_parser:
+      type: dummy
+    use_openai_client: false
+
+  - agent_type: eval_agent
+    name: EvalAgent2
+    role_description: You are an evaluation agent focusing on fluency, clarity, coherence, and style.
+    agent_id: EvalAgent2
+    memory:
+      memory_type: chat_history
+    llm:
+      llm_type: gpt-4
+      model: gpt-4
+      temperature: 0.7
+      max_tokens: 500
+    output_parser:
+      type: dummy
+    use_openai_client: false
+
+  - agent_type: eval_agent
+    name: EvalAgent3
+    role_description: You are an evaluation agent focusing on accuracy, factuality, consistency, and precision.
+    agent_id: EvalAgent3
+    memory:
+      memory_type: chat_history
+    llm:
+      llm_type: gpt-4
+      model: gpt-4
+      temperature: 0.7
+      max_tokens: 500
+    output_parser:
+      type: dummy
+    use_openai_client: false
+
+  # Debate Agents
+  - agent_type: debater
+    name: DebaterAgent1
+    role_description: You are a debate agent participating in collaborative evaluation through debate.
+    agent_id: DebaterAgent1
+    memory:
+      memory_type: chat_history
+    llm:
+      llm_type: gpt-4
+      model: gpt-4
+      temperature: 0.8
+      max_tokens: 1000
+    output_parser:
+      type: dummy
+    debate_strategy: multi_round
+    use_openai_client: false
+
+  - agent_type: debater
+    name: DebaterAgent2
+    role_description: You are a debate agent participating in collaborative evaluation through debate.
+    agent_id: DebaterAgent2
+    memory:
+      memory_type: chat_history
+    llm:
+      llm_type: gpt-4
+      model: gpt-4
+      temperature: 0.8
+      max_tokens: 1000
+    output_parser:
+      type: dummy
+    debate_strategy: multi_round
+    use_openai_client: false
+
+  - agent_type: debater
+    name: DebaterAgent3
+    role_description: You are a debate agent participating in collaborative evaluation through debate.
+    agent_id: DebaterAgent3
+    memory:
+      memory_type: chat_history
+    llm:
+      llm_type: gpt-4
+      model: gpt-4
+      temperature: 0.8
+      max_tokens: 1000
+    output_parser:
+      type: dummy
+    debate_strategy: multi_round
+    use_openai_client: false
+
+  # Judge Agent
+  - agent_type: judge
+    name: JudgeAgent
+    role_description: You are a judge agent that makes the final quality judgment for instructions.
+    memory:
+      memory_type: chat_history
+    llm:
+      llm_type: gpt-4
+      model: gpt-4
+      temperature: 0.7
+      max_tokens: 2000
+    output_parser:
+      type: dummy
+    use_openai_client: false

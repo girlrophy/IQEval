@@ -1,0 +1,63 @@
+
+subcategories:
+- subcategory: instructional_rewriting
+  subcategory_description: Rewrite a given text with a specific instruction.
+  specific_indicators:
+  - name: Clarity
+    description: The explanation of the code is clear and easy to understand.
+  - name: Fidelity
+    description: The textual explanation faithfully represents the functionality of
+      the code.
+- subcategory: language_polishing
+  subcategory_description: Polish a piece of text to make it more fluent, natural,
+    and readable.
+  specific_indicators:
+  - name: coverage
+    description: Written text should accurately convey the message and intent of the
+      original text or topic, without distorting meaning or context, or adding new
+      information or intent not present in the original text or topic. If the instruction
+      represents rewriting only part of the text, this criterion does not apply.
+  - name: genre
+    description: The written text should follow the genre of the rewriting task. Match
+      the purpose, structure, style, tone, and language of the genre. If not specified,
+      you can choose the appropriate genre.
+  - name: style
+    description: If the instruction specifies a particular style of writing, follow
+      that style and use appropriate words, sentences, quotes, terms, etc.
+- subcategory: paraphrasing
+  subcategory_description: Paraphrase a given text.
+  specific_indicators:
+  - name: coverage
+    description: The written text should accurately convey the information from the
+      original text without distorting the meaning or context, nor adding any new
+      information not present in the original text.  This criterion is not applicable
+      if the user only wants to polish a part of the text.
+  - name: coherence
+    description: The written text should exhibit logical connections between sentences
+      and paragraphs, ensuring smooth transitions and flow of ideas.
+  - name: conciseness
+    description: The written text should strive for brevity and clarity, avoiding
+      unnecessary repetitions, wordiness, or redundancy.
+  - name: pointing out
+    description: The written text should also point out which parts of the original
+      text need to be improved and how to improve them instead of only returning the
+      polished text.
+- subcategory: text_correction
+  subcategory_description: Correct the potential errors in a piece of text.
+  specific_indicators:
+  - name: coverage
+    description: The written text should accurately convey the information and intention
+      from the original text without distorting the meaning or context, nor adding
+      any new information or intention not present in the original text.  This criterion
+      is not applicable if the user only wants to paraphrase a part of the text.
+  - name: genre
+    description: The written text should follow the genre of the rewriting task.   The
+      written text should match the genre’s purpose, structure, style, tone, and language.
+  - name: tone
+    description: The written text should adopt an appropriate tone for the rewriting
+      task.   The written text should suit the tone’s level of formality, politeness,
+      seriousness, etc.
+  - name: difference
+    description: The written text should have a clear difference from the original
+      text with regard to the superficial form.  The written text should not be a
+      copy of the original text.

@@ -1,0 +1,45 @@
+
+subcategories:
+- subcategory: information_extraction
+  subcategory_description: Extract one or multiple user-specified categories of information
+    from a piece of text attached in the user's query.
+  specific_indicators:
+  - name: coverage
+    description: The corrected text should accurately convey the information and intention
+      from the original text without distorting the meaning or context, nor adding
+      any new information or intention not present in the original text.
+  - name: pointing out
+    description: The written text should point out which parts the correction is made,
+      how the correction is made and the reason for the correction instead of only
+      returning the corrected text.
+- subcategory: keywords_extraction
+  subcategory_description: Extract the keywords from a piece of text.
+  specific_indicators:
+  - name: coverage
+    description: The written text should cover 1) all categories of information specified
+      by the user, and 2) for each category, all entities of this category in the
+      text.
+  - name: accuracy
+    description: The extracted entities should be accurate, with no omitted, misclassified,
+      misidentified or non-existent entities.  The extracted entities should be exactly
+      the same as the entities in the text.  Exceptions can be made only when there
+      are special requirements clearly stated.
+  - name: structure
+    description: The written text should have a nice format and structure, meaning
+      that it should be well-organized and easy to read.
+- subcategory: table_extraction
+  subcategory_description: Generate a table include the key information from a piece
+    of text attached in the user's query.
+  specific_indicators:
+  - name: accuracy
+    description: The extracted keywords should be accurate, meaning that they should
+      be relevant to the topic of the query and correctly extracted from the text
+      without modification.
+  - name: conciseness
+    description: The extracted keywords should be concise, meaning that they should
+      be short and to the point.  The number of keywords should be kept to a minimum,
+      and only the most important keywords should be extracted.  Avoid repetition
+      of keywords.
+  - name: structure
+    description: The written text should have a nice format and structure, meaning
+      that it should be well-organized and easy to read.

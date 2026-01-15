@@ -1,0 +1,131 @@
+
+subcategories:
+- subcategory: general_generation
+  subcategory_description: generating common, everyday responses to user query.
+  specific_indicators:
+  - name: Relevance
+    description: Generated content should closely relate to the given topic or description.
+  - name: Accuracy
+    description: The content generated must be accurate and free from factual errors.
+- subcategory: question_generation
+  subcategory_description: Write some questions based on the given description.
+  specific_indicators:
+  - name: relevance to topic/text
+    description: Questions should be based on the attached text, where answers can
+      be derived from the text. If the question is based on a topic, the answer should
+      relate to that topic.
+  - name: clarity
+    description: Questions should be clear and understandable, avoiding ambiguity
+      or confusion in wording or intent.
+  - name: answer providing
+    description: If the question has a definitive answer (like exam questions), provide
+      reference answers along with detailed explanations. For questions not requiring
+      reference answers, this standard does not apply.
+- subcategory: writing_social_media_post
+  subcategory_description: Write a post that will be posted on social media such as
+    Twitter, Instagram, Facebook or LinkedIn.
+  specific_indicators:
+  - name: Engagement
+    description: Content should attract readers and generate interest.
+  - name: Consistency
+    description: Content should align with the platform's style and format requirements.
+  - name: Interactivity
+    description: Content should encourage reader interaction such as comments, likes, etc.
+- subcategory: writing_song_lyrics
+  subcategory_description: Write song lyrics.
+  specific_indicators:
+  - name: Originality
+    description: Lyrics should be creative and original, avoiding cliches unless used
+      for effect.
+  - name: Emotionality
+    description: Lyrics should convey strong emotions that resonate with listeners.
+  - name: Theme Consistency
+    description: Lyrics should maintain a central theme throughout.
+- subcategory: writing_personal_essay
+  subcategory_description: Write an essay that explores topics through personal experiences,
+    insights or understanding.
+  specific_indicators:
+  - name: Personal Experience
+    description: Essays should explore themes through personal experiences.
+  - name: Insightfulness
+    description: Essays should provide deep insights or understandings.
+  - name: Coherence
+    description: Essays should be well-structured and logically sound.
+- subcategory: writing_blog_post
+  subcategory_description: Write a blog post on the website.
+  specific_indicators:
+  - name: Relevance
+    description: Blog content should pertain to the website's theme and target audience.
+  - name: Depth
+    description: Content should delve deeply into the subject matter, offering valuable information.
+  - name: Readability
+    description: Content should be easy to read and well-formatted.
+- subcategory: writing advertisement
+  subcategory_description: Write an advertisement for a product or service.
+  specific_indicators:
+  - name: Engagement
+    description: Ads should capture the attention of the target audience.
+  - name: Information Delivery
+    description: Ads should clearly communicate key information about the product
+      or service.
+  - name: Call to Action
+    description: Ads should effectively prompt the audience to take action, such as
+      purchasing or registering.
+- subcategory: story_generation
+  subcategory_description: Write a story based on the given description.
+  specific_indicators:
+- name: originality
+  description: The story should be original and creative, avoiding cliches and common phrases unless they are used deliberately for effect.
+- name: theme consistency
+  description: The story should have a central theme or subject matter that is clear and consistent throughout. For example, if the story is about a romantic breakup, all parts of the story should reinforce and reflect on this theme.
+- name: emotion
+  description: The story should convey a clear and strong emotion that the reader can relate to emotionally. Whether it's love, happiness, sadness or anger, a story should resonate with the reader on an emotional level.
+- name: structure clarity
+  description: The story should have a clear structure, typically including an introduction, development, climax, and conclusion, and potentially a turning point. The format can vary depending on the story style.
+- subcategory: poem_generation
+  subcategory_description: Write a poem based on the given description.
+  specific_indicators:
+- name: originality
+  description: The poem should be original and creative, avoiding cliches and common phrases unless they are used deliberately for effect.
+- name: emotional depth
+  description: The poem should convey a clear and strong emotion that the reader can relate to emotionally. Whether it's love, happiness, sadness or anger, a story should resonate with the reader on an emotional level.
+- name: theme consistency
+  description: The poem should have a central theme or subject matter that is clear and consistent throughout. For example, if the poem is about the beauty of nature, all lines should reinforce and reflect on this theme.
+- name: Poetics
+  description: The generated poems meet the requirements of the instructions in terms of image depiction, attraction point, structure, rhythm and rhyme, and language style.
+- subcategory: email_generation
+  subcategory_description: Write an email based on the given description.
+  specific_indicators:
+  - name: conciseness
+    description: The content of the email should be concise and to the point. Whenever
+      possible, avoid including irrelevant information in your email unless it contributes
+      significantly to understanding the content of your letter.
+  - name: purpose
+    description: The content of the email should match the purpose of the email, whether
+      it is to inform, request, persuade, apologize, or thank someone.
+  - name: subject line
+    description: Make sure your subject line is clear and concise. It should give
+      the reader an idea of what the email is about.
+  - name: professionalism
+    description: The email should include a polite salutation, an appropriate introduction,
+      a polite ending, and a tone appropriate to the situation.
+- subcategory: data_generation
+  subcategory_description: Generate data based on the given description.
+  specific_indicators:
+- name: accuracy
+  description: The generated data should accurately reflect the provided description without any deviation or errors in information.
+- name: completeness
+  description: The generated data should include all necessary information to meet user needs and expectations, with no key details omitted.
+- name: relevance
+  description: The generated data must be closely related to the user-provided information, ensuring that all data points directly assist with the user's question or instruction.
+- subcategory: text-to-text_translation
+  subcategory_description: Translate the given text into another language.
+  specific_indicators:
+  - name: coverage
+    description: The translated text should cover all key points in the source text,
+      without omitting any important information or adding non-existent information.
+- name: terms and concepts
+  description: >
+    For terms and concepts, use widely accepted standard translations
+    if available. Otherwise: 1) retain the original term, or 2) translate the term
+    but include the original term in parentheses.
