@@ -40,19 +40,30 @@ IQEval 的处理流程分为四个核心阶段，形成一个闭环的决策链�
 #### 🔹 BasicEvalAgent（统计 + 模型指标）
 ```yaml
 basic_eval_agent:
-  metrics:
+  statistics-based_indicators:
     - Length
+    - Alphanumeric
+    - word_num
+    - word_rep 
+    - stopword
+    - char_rep
     - MTLD
+  model-based_indicators:
     - PPL
     - IFD
+    - naturalness
+    - coherence
+    - understandability
+    - groundness
   ppl_model: gpt2
+  unieval_model: T5
   batch_size: 8
 ```
 
 #### 🔹 EvalAgents（基于 LLMs 的指标）
 ```yaml
 eval_agents:
-  metrics:
+  indicators:
     - Accuracy
     - Clarity
     - Factual Consistency
@@ -65,7 +76,7 @@ eval_agents:
 ```yaml
 debate_agents:
   strategy: multi_round
-  debate_round: 3
+  debate_round: 2-4
 ```
 
 ### 4️⃣ 决策阶段：JudgeAgent ⚖️
@@ -73,7 +84,7 @@ debate_agents:
 ```yaml
 judge_agent:
   use_planner_plan: true
-  use_metrics: true
+  use_indicators: true
   use_debate_logs: true
   output:
     save_path: IQEval_data/JudgeAgent.json
