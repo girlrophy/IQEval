@@ -81,9 +81,9 @@ def initialize_client():
     return openai
 
 AGENT_MODEL_MAP = {
-    "EvalAgent1": "qwen-plus",
-    "EvalAgent2": "qwen-plus",
-    "EvalAgent3": "qwen-plus",
+    "EvalAgent1": "qwen3-14B",
+    "EvalAgent2": "qwen3-32B",
+    "EvalAgent3": "qwen3-8B",
 }
 
 def call_llm_and_parse_score(system_prompt, agent, client):
