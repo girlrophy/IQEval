@@ -68,7 +68,7 @@ eval_agents:
     - Clarity
     - Factual Consistency
     - Professionalism
-  llm_model: qwen-max
+  llm_model: qwen-max、qwen-plus、qwen-turbo
 ```
 
 ### 3️⃣ 协商阶段：DebateAgents 🗣️
@@ -77,6 +77,7 @@ eval_agents:
 debate_agents:
   strategy: multi_round
   debate_round: 2-4
+  llm_model: qwen3-32B、qwen3-14B、qwen3-8B
 ```
 
 ### 4️⃣ 决策阶段：JudgeAgent ⚖️
@@ -94,7 +95,7 @@ judge_agent:
 
 ## 🧠 PlannerAgent 的训练流程（SWIFT：LoRA + DPO）
 
-IQEval 采用两阶段训练流程以提升规划的专业性：
+IQEval 采用两阶段训练流程以提升规划的有效性：
 
 ### 🔹 阶段一：监督微调（LoRA）
 **目标**：学会生成格式规范、约束满足的评估规划。
