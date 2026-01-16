@@ -7,7 +7,7 @@ IQEval 面向大语言模型微调场景，提出了一个由多智能体协同�
 - **如何配置各类智能体**  
 - **如何基于 SWIFT 对 PlannerAgent 进行 LoRA + DPO 训练**
 
-![IQEval 整体框架](./imgs/整体框架.png)
+![IQEval 整体框架](整体框架.png)
 
 ---
 
@@ -325,19 +325,24 @@ export DASHSCOPE_API_KEY="your_dashscope_key_here"
 ---
 
 ## 7. 快速上手
+1. **下载项目**
 
-1. **安装依赖**
+   ```bash
+git clone https://github.com/girlrophy/IQEval
+```
+
+2. **安装依赖**
 
 ```bash
 pip install -r requirements.txt
 ```
 
-2. **准备数据集**
+3. **准备数据集**
 - 参考 `IQEval_data/` 中现有文件组织你的指令数据，例如：  
   - 基础指令：`alpaca_data_1000.json`；  
   - DPO 数据：`dpo-*-data.json`；  
 
-3. **训练 PlannerAgent**
+4. **训练 PlannerAgent**
 
 ```bash
 # 监督微调（LoRA）
