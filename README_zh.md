@@ -68,7 +68,7 @@ basic_eval_agent:
   ppl_model: gpt2
   batch_size: 8
 
-**#### 🔹 EvalAgents（基于LLMs的指标）**
+#### 🔹 EvalAgents（基于LLMs的指标）
 
 ```yaml
 basic_eval_agent:
