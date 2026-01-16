@@ -3,168 +3,136 @@
 IQEval 是一个面向大语言模型（LLM）微调场景的多智能体指令质量评估与选取框架。系统通过 **规划—评估—协商—决策** 四阶段协同机制，实现对指令数据的高效、可解释与可复现筛选。
 
 ![IQEval 整体框架](整体框架.png)
+---
 
 ## ✨ 核心特点
 
-- 🧠 多智能体协作：规划、评估、协商与裁决分工明确  
-- 🔍 多维质量评估：融合统计学指标、模型指标与 LLM 评估  
-- ⚖️ 可解释决策：全过程可追踪、可复现、可审计  
-- 🔧 高度可扩展：支持新增指标、领域、策略与模型  
+- 🧠 **多智能体协作**：规划、评估、协商与裁决分工明确，模拟专家组评审。
+- 🔍 **多维质量评估**：融合统计学指标（Length/PPL/IFD）、传统模型指标与 LLM 语义评估。
+- ⚖️ **可解释决策**：全过程日志化，评估路径可追踪、可复现、可审计。
+- 🔧 **高度可扩展**：模块化设计，支持轻松新增指标、领域、协商策略与基础模型。
+
+---
 
 ## 🏗️ 系统整体架构
 
-IQEval 的处理流程分为四个核心阶段：
+IQEval 的处理流程分为四个核心阶段，形成一个闭环的决策链条：
 
-1. **🧭 规划阶段（PlannerAgent）**  
-   解析指令元信息，生成完整评估规划。
+1. **🧭 规划阶段 (PlannerAgent)**：解析指令元信息，生成定制化的评估规划书。
+2. **📏 评估阶段 (BasicEval & EvalAgents)**：并行执行统计指标计算与 LLM 维度打分。
+3. **🗣️ 协商阶段 (DebateAgents)**：通过多策略协商机制整合不同智能体的冲突观点。
+4. **⚖️ 决策阶段 (JudgeAgent)**：综合全流程证据，输出最终质量评分与等级判定。
 
-2. **📏 评估阶段（BasicEvalAgent + EvalAgents）**  
-   执行统计/模型指标与基于 LLM 的质量评估。
+> **注意**：所有中间结果统一存储于 `IQEval_data/` 目录下，确保评估透明度。
 
-3. **🗣️ 协商阶段（DebateAgents）**  
-   通过多策略协商机制整合多智能体观点。
-
-4. **⚖️ 决策阶段（JudgeAgent）**  
-   综合所有信息输出最终质量评分与等级判定。
-
-所有中间结果统一存储于 `IQEval_data/`，确保全过程可追溯。
+---
 
 ## 🔍 各阶段功能说明
 
 ### 1️⃣ 规划阶段：PlannerAgent 🧭
-
-**目标：** 将原始指令转化为结构化评估规划。
-
-主要功能包括：
-
-- 📌 **指令元信息解析**
-  - 任务类别（生成/总结/改写/代码等）
-  - 领域（通用/医学/法律/电力等）
-  - 复杂度（基于长度、逻辑层级、推理深度等）
-
-- 📊 **评估指标生成与约束**
-  - 统计/模型指标：Length、MTLD、PPL、IFD、Naturalness、Coherence 等
-  - LLM 指标：Accuracy、Clarity、Factual Consistency、Professionalism、Readability 等
-  - 约束规则：
-    - 每类指标选取 2–5 个
-    - 权重归一化为 1.0
-
-- 🧑‍🤝‍🧑 **智能体分配与协商策略选择**
-  - 指定由哪个智能体评估哪些指标
-  - 自适应选择协商策略（投票、加权、辩论、证据检索）
-
-**输出：**  
-👉 完整规划 = 元信息 + 指标集合与权重 + 智能体分配 + 协商策略
-
----
+**目标**：将原始指令转化为结构化评估规划。
+- **指令元信息解析**：识别任务类别（生成/改写/代码等）、领域及复杂度。
+- **指标生成与约束**：从指标池中选取 2–5 个指标并进行权重归一化。
+- **智能体与策略分配**：指定评估执行者及协商策略（投票/辩论等）。
 
 ### 2️⃣ 评估阶段：BasicEvalAgent 与 EvalAgents 📏
 
-#### BasicEvalAgent（统计 + 模型指标）
+#### 🔹 BasicEvalAgent（统计 + 模型指标）
+```yaml
+basic_eval_agent:
+  metrics:
+    - Length
+    - MTLD
+    - PPL
+    - IFD
+  ppl_model: gpt2
+  batch_size: 8
+```
 
-metrics: Length, MTLD, PPL, IFD  
-ppl_model: gpt2  
-batch_size: 8
-
-#### EvalAgents（基于LLMs的指标）
-
-metrics: Accuracy, Clarity, Factual Consistency, Professionalism, Readability  
-model: gpt-3.5  
-batch_size: 4
-
----
+#### 🔹 EvalAgents（基于 LLMs 的指标）
+```yaml
+eval_agents:
+  metrics:
+    - Accuracy
+    - Clarity
+    - Factual Consistency
+    - Professionalism
+  llm_model: qwen-max
+```
 
 ### 3️⃣ 协商阶段：DebateAgents 🗣️
-
-strategy: multi_round  
-debate_round: 3
-
----
+通过多轮协商解决智能体间的评分歧义。
+```yaml
+debate_agents:
+  strategy: multi_round
+  debate_round: 3
+```
 
 ### 4️⃣ 决策阶段：JudgeAgent ⚖️
-
-use_planner_plan: true  
-use_metrics: true  
-use_debate_logs: true  
-output_save_path: IQEval_data/JudgeAgent.json
+综合 Planner 的权重、指标结果及辩论记录，给出最终定论。
+```yaml
+judge_agent:
+  use_planner_plan: true
+  use_metrics: true
+  use_debate_logs: true
+  output:
+    save_path: IQEval_data/JudgeAgent.json
+```
 
 ---
 
 ## 🧠 PlannerAgent 的训练流程（SWIFT：LoRA + DPO）
 
-### 两阶段训练流程
+IQEval 采用两阶段训练流程以提升规划的专业性：
 
-#### 阶段一：监督微调（LoRA）
-目标：学会生成格式规范、约束满足的评估规划。
+### 🔹 阶段一：监督微调（LoRA）
+**目标**：学会生成格式规范、约束满足的评估规划。
+**脚本**：`bash PlannerAgent/ms-swift-main/examples/train/tuners/lora/train.sh`
 
-bash命令：
-bash PlannerAgent/ms-swift-main/examples/train/tuners/lora/train.sh
-
-#### 阶段二：偏好对齐（DPO）
-目标：让规划结果更符合人类偏好与策略约束。
-
-bash命令：
-bash PlannerAgent/ms-swift-main/examples/train/rlhf/dpo/lora.sh
+### 🔹 阶段二：偏好对齐（DPO）
+**目标**：优化规划结果，使其更符合人类偏好与评估策略。
+**脚本**：`bash PlannerAgent/ms-swift-main/examples/train/rlhf/dpo/lora.sh`
 
 ---
 
 ## 🧰 环境与依赖
+推荐 Python ≥ 3.9
 
-- 推荐 Python ≥ 3.9
-
-### 安装依赖
-
+### 📦 安装依赖
+```bash
 pip install -r requirements.txt
+```
 
-- 使用 scripts/ 与 ui/ 目录中的相关工具
-
-### 环境变量配置
-
-export OPENAI_API_KEY="your_api_key_here"  
+### 🔐 环境变量配置
+```bash
+export OPENAI_API_KEY="your_api_key_here"
 export DASHSCOPE_API_KEY="your_dashscope_key_here"
+```
 
 ---
 
 ## 🚀 快速上手
 
-1️⃣ 克隆项目  
-git clone https://github.com/girlrophy/IQEval
-
-2️⃣ 安装依赖  
-pip install -r requirements.txt
-
-3️⃣ 准备数据集  
-- 基础指令：alpaca_data_1000.json  
-- DPO 数据：dpo-*-data.json
-
-4️⃣ 训练 PlannerAgent  
-
-# LoRA 监督微调  
-bash PlannerAgent/ms-swift-main/examples/train/tuners/lora/train.sh
-
-# DPO 偏好对齐  
-bash PlannerAgent/ms-swift-main/examples/train/rlhf/dpo/lora.sh
-
-5️⃣ 运行完整多智能体评估流程  
-- PlannerAgent 生成规划  
-- BasicEvalAgent + EvalAgents 执行评估  
-- DebateAgents 进行协商  
-- JudgeAgent 输出最终评分与等级  
+1. **克隆项目**：
+   ```bash
+   git clone [https://github.com/girlrophy/IQEval](https://github.com/girlrophy/IQEval)
+   ```
+2. **准备数据集**：放置基础指令 `alpaca_data_1000.json` 及 DPO 相关数据。
+3. **训练 Planner**：先后执行 LoRA 与 DPO 训练脚本。
+4. **运行评估**：系统将自动调用各 Agent 完成全流程评估并输出至 `IQEval_data/`。
 
 ---
 
 ## 🔬 复现与扩展建议
 
-- 每阶段均保存输入输出到 IQEval_data/，保证可复现性  
-- 新增指标或协商策略时同步扩展对应智能体与日志结构  
-- 支持新领域或新任务类型时：  
-  - 扩展 PlannerAgent 提示词与指标选择规则  
-  - 定义新的领域 EvalAgents  
-  - 调整 JudgeAgent 聚合权重策略
+- **全过程保存**：每个阶段的 I/O 均记录在 `IQEval_data/`，保证可复现性。
+- **自定义扩展**：新增指标或策略时，需同步扩展对应 Agent 的 Logic。
+- **领域适配**：针对医疗、法律等专业领域，可定义专属 EvalAgents 及评分准则。
 
 ---
 
 ## 📬 联系方式
 
-- GitHub Issues: https://github.com/girlrophy/IQEval/issues  
+如有问题或建议，请通过以下方式联系：
+- GitHub Issues: [https://github.com/girlrophy/IQEval/issues](https://github.com/girlrophy/IQEval/issues)
 - 邮箱: girlrophy@163.com
