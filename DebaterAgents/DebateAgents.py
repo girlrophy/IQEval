@@ -32,7 +32,7 @@ def setup_logging():
 
 # ====== 1. Initialize client ======
 def initialize_client():
-    openai.api_key = os.getenv("DASHSCOPE_API_KEY", "sk-d455818b9f6642a0a9d63022296737bc")
+    openai.api_key = os.getenv("DASHSCOPE_API_KEY", "xxxxxxxxxxxxxxxxxxxxxxxx")
     openai.api_base = "https://dashscope.aliyuncs.com/compatible-mode/v1"
     return openai
 
@@ -40,8 +40,8 @@ def initialize_client():
 # ====== 2. Debate system configuration ======
 DEBATE_MODEL_MAP = {
     "DebaterAgent1": "qwen-plus",
-    "DebaterAgent2": "qwen-plus",
-    "DebaterAgent3": "qwen-plus",
+    "DebaterAgent2": "qwen-max",
+    "DebaterAgent3": "qwen-turbo",
 }
 
 
@@ -1888,7 +1888,7 @@ def conduct_debate_system(input_json_path, output_json_path, start_id=None):
 
 
 if __name__ == "__main__":
-    input_json = r"D:\SelfWorkCode\IQEval\my_data\0_EvalAgents_1126.json"
-    output_json = r"D:\SelfWorkCode\IQEval\my_data\0_DebateAgents_1126.json"
+    input_json = r"xxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    output_json = r"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
     # 从ID=1开始
     conduct_debate_system(input_json, output_json, start_id=1)
