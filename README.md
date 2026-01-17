@@ -120,7 +120,11 @@ Python ≥ 3.9 is recommended.
 
 ### 📦 Install Dependencies 
 ```bash
+# Install dependencies
 pip install -r requirements.txt
+
+# Install in development mode (recommended)
+pip install -e .
 ```
 
 
@@ -128,6 +132,26 @@ pip install -r requirements.txt
 ```bash
 export OPENAI_API_KEY="your_api_key_here"
 export DASHSCOPE_API_KEY="your_dashscope_key_here"
+```
+
+### 🛠️ Command Line Tools
+After installing the project, you can use the following command line tools directly:
+
+```bash
+# PlannerAgent: Generate evaluation plans
+iqeval-planner --model-path <model_path> --lora-path <lora_path> --test-file <test_file>
+
+# BasicEvalAgent: Evaluate with basic indicators
+iqeval-basic --input <input_file> --output <output_file>
+
+# EvalAgents: Evaluate with LLM-based indicators
+iqeval-eval <input_file> <output_file>
+
+# DebateAgents: Resolve rating discrepancies through debate
+iqeval-debater <input_file> <output_file>
+
+# JudgeAgent: Make final decision based on all evidence
+iqeval-judge --input <input_file> --output <output_file> --log <log_file>
 ```
 
 
@@ -140,9 +164,18 @@ export DASHSCOPE_API_KEY="your_dashscope_key_here"
 ```bash
 git clone [https://github.com/girlrophy/IQEval](https://github.com/girlrophy/IQEval)
 ```
-2. **Prepare the dataset**: Place the base instruction file `alpaca_data_1000.json` and DPO-related data.
-3. **Train the Planner**: Sequentially execute the LoRA and DPO training scripts.
-4. **Run the evaluation**: The system will automatically invoke each Agent to complete the full process evaluation and output to `IQEval_data/`. 
+2. **Prepare the dataset**: Place the base instruction file `alpaca_data_1000.json` and DPO-related data in the `IQEval_data/` directory.
+3. **Install dependencies**: Run `pip install -r requirements.txt` or `pip install -e .` for development mode.
+4. **Train the Planner**: Sequentially execute the LoRA and DPO training scripts.
+5. **Run the evaluation**: Use the command line tools to run each Agent in sequence, or use the system's automatic invocation mechanism:
+   ```bash
+   # Example workflow
+   iqeval-planner --model-path <model_path> --lora-path <lora_path> --test-file IQEval_data/alpaca_data_1000.json
+   iqeval-basic --input IQEval_data/PlannerAgent.json --output IQEval_data/BasicEvalAgent.json
+   iqeval-eval IQEval_data/BasicEvalAgent.json IQEval_data/EvalAgents.json
+   iqeval-debater IQEval_data/EvalAgents.json IQEval_data/DebateAgents.json
+   iqeval-judge --input IQEval_data/DebateAgents.json --output IQEval_data/JudgeAgent.json --log IQEval_data/judge.log
+   ``` 
 
 ---
 

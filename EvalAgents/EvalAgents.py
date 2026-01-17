@@ -197,7 +197,17 @@ def evaluate_specific_indicators(input_json_path, output_json_path):
     logger.info(save_final_msg)
     logger.info("=" * 80)
 
+def main():
+    """主函数入口，支持命令行参数"""
+    import sys
+    if len(sys.argv) < 3:
+        print("Usage: python EvalAgents.py <input_json_path> <output_json_path>")
+        sys.exit(1)
+    
+    input_json_path = sys.argv[1]
+    output_json_path = sys.argv[2]
+    evaluate_specific_indicators(input_json_path, output_json_path)
+
+
 if __name__ == "__main__":
-    input_json = r"xxxxxxxxxxxx"
-    output_json = r"xxxxxxxxxxxx"
-    evaluate_specific_indicators(input_json, output_json)
+    main()

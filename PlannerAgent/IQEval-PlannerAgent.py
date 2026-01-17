@@ -189,17 +189,29 @@ def print_summary(results, output_file_path):
     
     print(f"\n结果已保存至: {output_file_path}")
 
-if __name__ == "__main__":
-    # 配置路径
-    base_model_path = "/root/autodl-tmp/ms-swift/examples/train/rlhf/dpo/Qwen3-1.7B"
-    lora_adapter_path = "/root/autodl-tmp/ms-swift/examples/train/tuners/lora/output/Qwen3-1.7B/v1-20251121-180150/checkpoint-317"
+def main():
+    """主函数入口，支持命令行参数"""
+    import argparse
     
-    # 测试用例文件和输出文件路径
-    test_file_path = "/root/autodl-tmp/ms-swift/examples/train/tuners/lora/model-test/compare-test/compare-test.json"  # 替换为你的测试用例JSON文件路径
-    output_file_path = f"IQEval_results_{datetime.now().strftime('%Y%m%d_%H%M%S')}.jsonl"
+    parser = argparse.ArgumentParser(description="PlannerAgent for instruction quality evaluation")
+    parser.add_argument("--model-path", type=str, required=True, help="Base model path")
+    parser.add_argument("--lora-path", type=str, required=True, help="LoRA adapter path")
+    parser.add_argument("--test-file", type=str, required=True, help="Test cases file path")
+    parser.add_argument("--output-file", type=str, help="Output file path (default: auto-generated)")
+    args = parser.parse_args()
+    
+    # 设置文件路径
+    base_model_path = args.model_path
+    lora_adapter_path = args.lora_path
+    test_file_path = args.test_file
+    output_file_path = args.output_file or f"IQEval_results_{datetime.now().strftime('%Y%m%d_%H%M%S')}.jsonl"
     
     # 确保输出目录存在
     os.makedirs(os.path.dirname(output_file_path) if os.path.dirname(output_file_path) else '.', exist_ok=True)
     
     # 运行测试
     results = test_planner_agent(base_model_path, lora_adapter_path, test_file_path, output_file_path)
+
+
+if __name__ == "__main__":
+    main()

@@ -7,10 +7,10 @@ import inspect
 
 
 
-# Set input and output file paths here
-INPUT_PATH = r""
-OUTPUT_PATH = r""
-LOG_PATH = r""
+# Set default input and output file paths here
+DEFAULT_INPUT_PATH = r""
+DEFAULT_OUTPUT_PATH = r""
+DEFAULT_LOG_PATH = r""
 
 # Define decision label ranges
 DECISION_LABELS = [
@@ -158,23 +158,35 @@ Provide your final decision as a function-call output, including the score, labe
 
 # Main process
 def main():
-    with open(INPUT_PATH, "r", encoding="utf-8") as f:
+    """主函数入口，支持命令行参数"""
+    import argparse
+    
+    parser = argparse.ArgumentParser(description="JudgeAgent for instruction quality evaluation")
+    parser.add_argument("--input", type=str, default=DEFAULT_INPUT_PATH, help="Input JSON file path")
+    parser.add_argument("--output", type=str, default=DEFAULT_OUTPUT_PATH, help="Output JSON file path")
+    parser.add_argument("--log", type=str, default=DEFAULT_LOG_PATH, help="Log file path")
+    args = parser.parse_args()
+    
+    # 设置文件路径
+    input_path = args.input
+    output_path = args.output
+    log_path = args.log
+    
+    # 验证输入文件路径
+    if not input_path:
+        print("Error: Input file path is required")
+        import sys
+        sys.exit(1)
+    
+    with open(input_path, "r", encoding="utf-8") as f:
         data = json.load(f)
-
 
     # （2）初始化 OpenAI 客户端
     client = initialize_client()
 
-    # —— 在这里插入你的快照检查 ——
-    print("底层 HTTP 客户端类型：", type(client._client))
-    print("底层 HTTP 客户端实例：", client._client)
-    print("可用属性：", [attr for attr in dir(client._client) if not attr.startswith("_")])
-    # 移除可能导致问题的代理检查
-    # —— 快照检查结束 ——
-
     processed_count = 0
     total = len(data)
-    with open(LOG_PATH, "a", encoding="utf-8") as log_file:
+    with open(log_path, "a", encoding="utf-8") as log_file:
         for idx, item in enumerate(data):
             for step in item.get("steps", []):
                 if step.get("step_id") == 4:
@@ -220,14 +232,14 @@ def main():
                         processed_count += 1
                         if processed_count % 10 == 0:
                             # Write cumulative results every 10 items
-                            with open(OUTPUT_PATH, "w", encoding="utf-8") as out_f:
+                            with open(output_path, "w", encoding="utf-8") as out_f:
                                 json.dump(data, out_f, ensure_ascii=False, indent=2)
                     except Exception as e:
                         print(f"[Error] API call failed for item {idx+1}: {str(e)}")
                         log_file.write(f"[Error] API call failed for item {idx+1}: {str(e)}\n{'-'*60}\n")
                         continue
     # Final write
-    with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
+    with open(output_path, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
 
 if __name__ == "__main__":

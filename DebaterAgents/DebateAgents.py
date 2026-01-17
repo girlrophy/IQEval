@@ -1887,8 +1887,19 @@ def conduct_debate_system(input_json_path, output_json_path, start_id=None):
     logger.info("=" * 80)
 
 
+def main():
+    """主函数入口"""
+    import sys
+    if len(sys.argv) < 3:
+        print("Usage: python DebateAgents.py <input_json_path> <output_json_path> [start_id]")
+        sys.exit(1)
+    
+    input_json_path = sys.argv[1]
+    output_json_path = sys.argv[2]
+    start_id = int(sys.argv[3]) if len(sys.argv) > 3 else None
+    
+    conduct_debate_system(input_json_path, output_json_path, start_id)
+
+
 if __name__ == "__main__":
-    input_json = r"xxxxxxxxxxxxxxxxxxxxxxxxxxxx"
-    output_json = r"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
-    # 从ID=1开始
-    conduct_debate_system(input_json, output_json, start_id=1)
+    main()

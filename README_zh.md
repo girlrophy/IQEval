@@ -112,13 +112,42 @@ IQEval 采用两阶段训练流程以提升规划的有效性：
 
 ### 📦 安装依赖
 ```bash
+# 安装依赖
 pip install -r requirements.txt
+
+# 开发模式安装（推荐）
+pip install -e .
 ```
 
 ### 🔐 环境变量配置
 ```bash
 export OPENAI_API_KEY="your_api_key_here"
 export DASHSCOPE_API_KEY="your_dashscope_key_here"
+```
+
+### 🛠️ 命令行工具
+安装项目后，您可以直接使用以下命令行工具：
+
+```bash
+# PlannerAgent: 生成评估规划
+
+iqeval-planner --model-path <模型路径> --lora-path <LoRA路径> --test-file <测试文件>
+
+# BasicEvalAgent: 基本指标评估
+
+iqeval-basic --input <输入文件> --output <输出文件>
+
+# EvalAgents: 基于LLM的指标评估
+
+iqeval-eval <输入文件> <输出文件>
+
+# DebateAgents: 通过辩论解决评分歧义
+
+iqeval-debater <输入文件> <输出文件>
+
+# JudgeAgent: 基于所有证据做出最终决策
+
+iqeval-judge --input <输入文件> --output <输出文件> --log <日志文件>
 ```
 
 ---
@@ -129,9 +158,18 @@ export DASHSCOPE_API_KEY="your_dashscope_key_here"
    ```bash
    git clone [https://github.com/girlrophy/IQEval](https://github.com/girlrophy/IQEval)
    ```
-2. **准备数据集**：放置基础指令 `alpaca_data_1000.json` 及 DPO 相关数据。
-3. **训练 Planner**：先后执行 LoRA 与 DPO 训练脚本。
-4. **运行评估**：系统将自动调用各 Agent 完成全流程评估并输出至 `IQEval_data/`。
+2. **准备数据集**：将基础指令 `alpaca_data_1000.json` 及 DPO 相关数据放置在 `IQEval_data/` 目录下。
+3. **安装依赖**：运行 `pip install -r requirements.txt` 或 `pip install -e .` 进行开发模式安装。
+4. **训练 Planner**：先后执行 LoRA 与 DPO 训练脚本。
+5. **运行评估**：使用命令行工具按顺序运行每个 Agent，或使用系统的自动调用机制：
+   ```bash
+   # 示例工作流
+   iqeval-planner --model-path <模型路径> --lora-path <LoRA路径> --test-file IQEval_data/alpaca_data_1000.json
+   iqeval-basic --input IQEval_data/PlannerAgent.json --output IQEval_data/BasicEvalAgent.json
+   iqeval-eval IQEval_data/BasicEvalAgent.json IQEval_data/EvalAgents.json
+   iqeval-debater IQEval_data/EvalAgents.json IQEval_data/DebateAgents.json
+   iqeval-judge --input IQEval_data/DebateAgents.json --output IQEval_data/JudgeAgent.json --log IQEval_data/judge.log
+   ```
 
 ---
 

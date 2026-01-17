@@ -60,9 +60,22 @@ def evaluate_one_step(text, indicators):
     return results
 
 def main():
-    # Modify input file path, use sample data in current directory
-    input_json = os.path.join(os.path.dirname(INDICATOR_DIR), 'my_data', '.json')
-    output_json = os.path.join(INDICATOR_DIR, r'D:\SelfWorkCode\IQEval\my_data')
+    """主函数入口，支持命令行参数"""
+    import argparse
+    
+    parser = argparse.ArgumentParser(description="BasicEvalAgent for instruction quality evaluation")
+    parser.add_argument("--input", type=str, help="Input JSON file path")
+    parser.add_argument("--output", type=str, help="Output JSON file path")
+    args = parser.parse_args()
+    
+    # 设置文件路径
+    input_json = args.input
+    output_json = args.output
+    
+    # 验证输入和输出文件路径
+    if not input_json or not output_json:
+        print("Error: Both --input and --output parameters are required")
+        return
     
     # If input file doesn't exist, create a sample file
     if not os.path.exists(input_json):

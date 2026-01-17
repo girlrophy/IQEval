@@ -1,56 +1,99 @@
-import setuptools
-from setuptools.command.develop import develop
-import subprocess
+from setuptools import setup, find_packages
+import os
 
-with open("requirements.txt", "r") as f:
-    requirements = f.read().splitlines()
+# 读取README.md文件内容作为项目描述
+with open(os.path.join(os.path.dirname(__file__), 'README.md'), 'r', encoding='utf-8') as f:
+    long_description = f.read()
 
-with open("requirements_local.txt", "r") as f:
-    requirements_local = f.read().splitlines()
-
-with open("README.md", "r", encoding='utf8') as fh:
-    long_description = fh.read()
-
-setuptools.setup(
-    name="agentverse",
-    version="0.1.8.1",
-    author="AgentVerse Team",
-    author_email="agentverse2@gmail.com",
-    description="A versatile framework that streamlines the process of creating custom multi-agent environments for large language models (LLMs).",
+setup(
+    name='IQEval',
+    version='1.0.0',
+    author='IQEval Team',
+    author_email='',
+    description='A multi-agent system for evaluating instruction quality',
     long_description=long_description,
-    long_description_content_type="text/markdown",
-    url="https://github.com/OpenBMB/AgentVerse",
-    packages=setuptools.find_packages(),
+    long_description_content_type='text/markdown',
+    url='',
+    packages=find_packages(),
     classifiers=[
-        "Programming Language :: Python :: 3",
-        'License :: OSI Approved :: Apache Software License',
-        "Operating System :: OS Independent",
+        'Programming Language :: Python :: 3',
+        'License :: OSI Approved :: MIT License',
+        'Operating System :: OS Independent',
     ],
-    python_requires=">=3.9",
-    # install_requires=[
-    #     "PyYAML",
-    #     "fastapi",
-    #     "uvicorn",
-    #     "py3langid",
-    #     "iso-639",
-    #     "openai",
-    #     "opencv-python",
-    #     "gradio",
-    #     "httpx[socks]",
-    #     "astunparse",
-    #     "langchain",
-    # ],
-    install_requires=requirements,
-    extras_require={
-        'local': requirements_local
-    },
-    include_package_data = True,
+    python_requires='>=3.8',
+    install_requires=[
+        'accelerate',
+        'addict',
+        'aiohttp',
+        'astunparse',
+        'attrdict',
+        'binpacking',
+        'charset_normalizer',
+        'colorama==0.4.6',
+        'colorlog',
+        'cpm_kernels',
+        'dacite',
+        'datasets>=3.0,<4.0',
+        'einops',
+        'evaluate',
+        'fastapi==0.95.1',
+        'fschat[model_worker,webui]==0.2.30',
+        'gradio>=3.40.0,<6.0',
+        'httpx[socks]==0.25.0',
+        'importlib_metadata',
+        'jieba',
+        'json_repair',
+        'langchain==0.0.157',
+        'matplotlib',
+        'modelscope>=1.23',
+        'nltk',
+        'numpy',
+        'omegaconf',
+        'openai==1.1.0',
+        'opencv-python==4.8.0.76',
+        'oss2',
+        'pandas',
+        'peft>=0.11,<0.19',
+        'pillow',
+        'prettytable',
+        'protobuf',
+        'py3langid',
+        'py7zr',
+        'pydantic==1.10.7',
+        'pyyaml>=5.4',
+        'rapidfuzz',
+        'requests',
+        'rouge',
+        'rouge-score',
+        'safetensors',
+        'scikit-learn',
+        'sentencepiece!=0.1.92',
+        'setuptools-scm',
+        'simplejson>=3.3.0',
+        'sortedcontainers>=1.5.9',
+        'spacy',
+        'tensorboard',
+        'tiktoken==0.5.1',
+        'torch>=1.3',
+        'tqdm',
+        'transformers>=4.33,<4.58',
+        'transformers_stream_generator',
+        'trl>=0.15,<0.25',
+        'typing-extensions==4.5.0',
+        'uvicorn',
+        'zstandard',
+    ],
     entry_points={
-        "console_scripts": [
-            "agentverse-benchmark = agentverse_command.benchmark:cli_main",
-            "agentverse-simulation = agentverse_command.main_simulation_cli:cli_main",
-            "agentverse-simulation-gui = agentverse_command.main_simulation_gui:cli_main",
-            "agentverse-tasksolving = agentverse_command.main_tasksolving_cli:cli_main",
+        'console_scripts': [
+            'iqeval-planner=PlannerAgent.IQEval-PlannerAgent:main',
+            'iqeval-basic=BasicEvalAgent.BasicEvalAgent:main',
+            'iqeval-eval=EvalAgents.EvalAgents:main',
+            'iqeval-debater=DebaterAgents.DebateAgents:main',
+            'iqeval-judge=JudgeAgent.JudgeAgent:main',
         ],
+    },
+    include_package_data=True,
+    package_data={
+        # 如果有需要包含的数据文件，可以在这里指定
     },
 )
