@@ -2,7 +2,8 @@
 
 IQEval is a multi-agent framework for evaluating and selecting instruction quality in the fine-tuning scenarios of large language models (LLMs). The system achieves efficient, interpretable, and reproducible screening of instruction data through a collaborative mechanism of four stages: planning, evaluation, negotiation, and decision-making. 
 
-! [IQEval Overall Framework](整体框架.png) ---
+![IQEval Overall Framework](整体框架.png)
+---
 
 
 ## ✨ Core Features 
