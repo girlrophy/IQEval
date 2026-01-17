@@ -6,8 +6,8 @@ swift rlhf \
   --rlhf_type dpo \
   --model /root/autodl-tmp/ms-swift/examples/train/rlhf/dpo/Qwen3-1.7B-lora-merged \
   --train_type lora \
-  --dataset /root/autodl-tmp/ms-swift/examples/train/tuners/lora/dpo-train-data2.jsonl \
-  --val_dataset /root/autodl-tmp/ms-swift/examples/train/tuners/lora/dpo-test-data.jsonl \
+  --dataset /root/autodl-tmp/ms-swift/examples/train/tuners/lora/dpo-train-example.jsonl \
+  --val_dataset /root/autodl-tmp/ms-swift/examples/train/tuners/lora/dpo-test-example.jsonl \
   --torch_dtype bfloat16 \
   --num_train_epochs 1 \
   --per_device_train_batch_size 1 \

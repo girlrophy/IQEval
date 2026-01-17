@@ -3,7 +3,7 @@ CUDA_VISIBLE_DEVICES=0 \
 swift sft \
     --model /root/autodl-tmp/ms-swift/examples/train/tuners/lora/Qwen3-1.7B \
     --train_type lora \
-    --dataset /root/autodl-tmp/ms-swift/examples/train/tuners/lora/lora-train-5060.jsonl \
+    --dataset /root/autodl-tmp/ms-swift/examples/train/tuners/lora/lora-train-example.jsonl \
     --num_train_epochs 1 \
     --per_device_train_batch_size 1 \
     --learning_rate 1e-4 \
