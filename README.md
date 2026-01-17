@@ -20,7 +20,7 @@ The IQEval processing pipeline is divided into four core stages, forming a close
 
 1. **🧭 Planning Stage (PlannerAgent)**: Parses instruction metadata and generates customized evaluation plans.
 2. **📏 Evaluation Stage (BasicEval & EvalAgents)**: Executes statistical metric computation and LLM-based dimensional scoring in parallel.
-3. **🗣️ Negotiation Stage (DebateAgents)**: Integrates conflicting viewpoints from different agents through multi-strategy negotiation mechanisms.
+3. **🗣️ Negotiation Stage (DebaterAgents)**: Integrates conflicting viewpoints from different agents through multi-strategy negotiation mechanisms.
 4. **⚖️ Decision Stage (JudgeAgent)**: Synthesizes evidence from the entire process and outputs final quality scores and grade judgments.
 
 > **Note**: All intermediate results are uniformly stored in the `IQEval_data/` directory to ensure evaluation transparency.
@@ -68,7 +68,7 @@ eval_agents:
     - Professionalism
   llm_model: qwen-max、qwen-plus、qwen-turbo
 
-3️⃣ Negotiation Stage: DebateAgents 🗣️
+3️⃣ Negotiation Stage: DebaterAgents 🗣️
 
 Resolves scoring disagreements among agents through multi-round negotiations.
 
