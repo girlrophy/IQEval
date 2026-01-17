@@ -20,7 +20,7 @@ IQEval 的处理流程分为四个核心阶段，形成一个闭环的决策链�
 
 1. **🧭 规划阶段 (PlannerAgent)**：解析指令元信息，生成定制化的评估规划书。
 2. **📏 评估阶段 (BasicEval & EvalAgents)**：并行执行统计指标计算与 LLM 维度打分。
-3. **🗣️ 协商阶段 (DebateAgents)**：通过多策略协商机制整合不同智能体的冲突观点。
+3. **🗣️ 协商阶段 (DebaterAgents)**：通过多策略协商机制整合不同智能体的冲突观点。
 4. **⚖️ 决策阶段 (JudgeAgent)**：综合全流程证据，输出最终质量评分与等级判定。
 
 > **注意**：所有中间结果统一存储于 `IQEval_data/` 目录下，确保评估透明度。
@@ -71,7 +71,7 @@ eval_agents:
   llm_model: qwen-max、qwen-plus、qwen-turbo
 ```
 
-### 3️⃣ 协商阶段：DebateAgents 🗣️
+### 3️⃣ 协商阶段：DebaterAgents 🗣️
 通过多轮协商解决智能体间的评分歧义。
 ```yaml
 debate_agents:
