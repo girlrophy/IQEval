@@ -1,142 +1,153 @@
-# 📊 IQEval: A Multi-Agent Adaptive Collaboration Framework for Fine-Tuning Instruction Selection
+# 📊 IQEval: A Fine-Tuning Instruction Selection Framework Based on Multi-Agent Adaptive Collaboration 
 
-IQEval is a multi-agent instruction quality evaluation and selection framework designed for large language model (LLM) fine-tuning scenarios. Through a four-stage collaborative mechanism of **planning—evaluation—negotiation—decision**, the system achieves efficient, interpretable, and reproducible instruction data filtering.
+IQEval is a multi-agent framework for evaluating and selecting instruction quality in the fine-tuning scenarios of large language models (LLMs). The system achieves efficient, interpretable, and reproducible screening of instruction data through a collaborative mechanism of four stages: planning, evaluation, negotiation, and decision-making. 
 
-![IQEval Overall Framework](整体框架.png)
----
+! [IQEval Overall Framework](Overall Framework.png) ---
 
-## ✨ Core Features
 
-- 🧠 **Multi-agent collaboration**: Clear division of labor among planning, evaluation, negotiation, and adjudication, simulating expert panel reviews.
-- 🔍 **Multi-dimensional quality evaluation**: Integrates statistical indicators (Length/PPL/IFD), traditional model metrics, and LLM-based semantic evaluation.
-- ⚖️ **Interpretable decision-making**: Full-process logging ensures that evaluation paths are traceable, reproducible, and auditable.
-- 🔧 **Highly extensible**: Modular design supports easy addition of indicators, domains, negotiation strategies, and base models.
+## ✨ Core Features 
 
----
-
-## 🏗️ Overall System Architecture
-
-The IQEval processing pipeline is divided into four core stages, forming a closed-loop decision chain:
-
-1. **🧭 Planning Stage (PlannerAgent)**: Parses instruction metadata and generates customized evaluation plans.
-2. **📏 Evaluation Stage (BasicEval & EvalAgents)**: Executes statistical metric computation and LLM-based dimensional scoring in parallel.
-3. **🗣️ Negotiation Stage (DebaterAgents)**: Integrates conflicting viewpoints from different agents through multi-strategy negotiation mechanisms.
-4. **⚖️ Decision Stage (JudgeAgent)**: Synthesizes evidence from the entire process and outputs final quality scores and grade judgments.
-
-> **Note**: All intermediate results are uniformly stored in the `IQEval_data/` directory to ensure evaluation transparency.
+- 🧠 **Multi-agent Collaboration**: Clear division of labor in planning, evaluation, negotiation, and decision-making, simulating expert group reviews.
+- 🔍 **Multi-dimensional Quality Assessment**: Integration of statistical indicators (Length/PPL/IFD), traditional model metrics, and LLM semantic evaluation.
+- ⚖️ **Interpretable Decision-making**: Full process logging, with traceable, reproducible, and auditable evaluation paths.
+- 🔧 **Highly Scalable**: Modular design, supporting easy addition of metrics, domains, negotiation strategies, and base models. 
 
 ---
 
-## 🔍 Functional Description of Each Stage
+
+## 🏗️ Overall System Architecture 
+
+The processing flow of IQEval is divided into four core stages, forming a closed-loop decision-making chain: 
+
+1. **🧭 Planning Stage (PlannerAgent)**: Parse the meta-information of the instructions and generate a customized assessment plan.
+2. **📏 Evaluation Stage (BasicEval & EvalAgents)**: Parallelly execute statistical metric calculation and LLM dimension scoring.
+3. **🗣️ Negotiation Stage (DebateAgents)**: Integrate conflicting viewpoints of different agents through a multi-strategy negotiation mechanism.
+4. **⚖️ Decision Stage (JudgeAgent)**: Synthesize evidence from the entire process and output the final quality score and grade determination. 
+
+> **Note**: All intermediate results should be uniformly stored in the `IQEval_data/` directory to ensure the transparency of the evaluation. 
+
+---
+
+
+## 🔍 Function Descriptions for Each Stage 
 
 ### 1️⃣ Planning Stage: PlannerAgent 🧭
-**Objective**: Transform raw instructions into structured evaluation plans.
-- **Instruction metadata parsing**: Identifies task category (generation/rewrite/code, etc.), domain, and complexity.
-- **Indicator generation and constraints**: Selects 2–5 indicators from the indicator pool and performs weight normalization.
-- **Agent and strategy assignment**: Specifies evaluation executors and negotiation strategies (voting/debate, etc.).
+**Objective**: Transform the original instruction into a structured assessment plan.
+- **Instruction Meta-Information Parsing**: Identify the task category (generation/rewriting/code, etc.), domain, and complexity.
+- **Metric Generation and Constraints**: Select 2–5 metrics from the metric pool and normalize their weights.
+- **Agent and Strategy Allocation**: Designate the assessment executor and negotiation strategy (voting/debate, etc.). 
 
-### 2️⃣ Evaluation Stage: BasicEvalAgent and EvalAgents 📏
+### 2️⃣ Evaluation Phase: BasicEvalAgent and EvalAgents 📏 
 
-#### 🔹 BasicEvalAgent (Statistical + Model-based Indicators)
-```yaml
+#### 🔹 BasicEvalAgent (Statistics + Model Metrics) ```yaml
 basic_eval_agent:
-  statistics-based_indicators:
-    - Length
-    - Alphanumeric
-    - word_num
-    - word_rep 
-    - stopword
-    - char_rep
-    - MTLD
-  model-based_indicators:
-    - PPL
-    - IFD
-    - naturalness
-    - coherence
-    - understandability
-    - groundness
-  ppl_model: gpt2
-  unieval_model: T5
-  batch_size: 8
+statistics-based_indicators:
+- Length
+- Alphanumeric
+- word_num
+- word_rep
+- stopword
+- char_rep
+- MTLD
+model-based_indicators:
+- PPL
+- IFD
+- naturalness
+- coherence
+- understandability
+- groundness
+ppl_model: gpt2
+unieval_model: T5
+batch_size: 8
+```
 
-🔹 EvalAgents (LLM-based Indicators)
+
+#### 🔹 EvalAgents (Metrics Based on LLMs) ```yaml
 eval_agents:
-  indicators:
-    - Accuracy
-    - Clarity
-    - Factual Consistency
-    - Professionalism
-  llm_model: qwen-max、qwen-plus、qwen-turbo
+indicators:
+- Accuracy
+- Clarity
+- Factual Consistency
+- Professionalism
+llm_model: qwen-max, qwen-plus, qwen-turbo ```
 
-3️⃣ Negotiation Stage: DebaterAgents 🗣️
 
-Resolves scoring disagreements among agents through multi-round negotiations.
-
+### 3️⃣ Negotiation Phase: DebateAgents 🗣️
+Resolving rating discrepancies among agents through multiple rounds of negotiation. ```yaml
 debate_agents:
-  strategy: multi_round
-  debate_round: 2-4
-  llm_model: qwen3-32B、qwen3-14B、qwen3-8B
+strategy: multi_round
+debate_round: 2-4
+llm_model: qwen3-32B, qwen3-14B, qwen3-8B ```
 
-4️⃣ Decision Stage: JudgeAgent ⚖️
 
-Synthesizes the Planner’s weights, indicator results, and debate logs to produce the final verdict.
-
+### 4️⃣ Decision-making Stage: JudgeAgent ⚖️
+Based on the weights from Planner, the results of the indicators, and the records of the debates, it provides the final conclusion. ```yaml
 judge_agent:
-  use_planner_plan: true
-  use_indicators: true
-  use_debate_logs: true
-  output:
-    save_path: IQEval_data/JudgeAgent.json
+use_planner_plan: true
+use_indicators: true
+use_debate_logs: true
+output:
+save_path: IQEval_data/JudgeAgent.json
+```
 
-🧠 PlannerAgent Training Pipeline (SWIFT: LoRA + DPO)
 
-IQEval adopts a two-stage training pipeline to improve planning effectiveness:
+---
 
-🔹 Stage 1: Supervised Fine-Tuning (LoRA)
 
-Objective: Learn to generate format-compliant and constraint-satisfying evaluation plans.
-Script: bash PlannerAgent/ms-swift-main/examples/train/tuners/lora/train.sh
+## 🧠 Training Process of PlannerAgent (SWIFT: LoRA + DPO) 
 
-🔹 Stage 2: Preference Alignment (DPO)
+IQEval employs a two-stage training process to enhance the effectiveness of planning: 
 
-Objective: Optimize planning outputs to better align with human preferences and evaluation strategies.
-Script: bash PlannerAgent/ms-swift-main/examples/train/rlhf/dpo/lora.sh
+### 🔹 Phase One: Supervised Fine-Tuning (LoRA)
+**Objective**: To learn to generate well-formatted and constraint-satisfying evaluation plans.
+**Script**: `bash PlannerAgent/ms-swift-main/examples/train/tuners/lora/train.sh` 
 
-🧰 Environment and Dependencies
+### 🔹 Phase Two: Preference Alignment (DPO)
+**Objective**: Optimize the planning results to better align with human preferences and evaluation strategies.
+**Script**: `bash PlannerAgent/ms-swift-main/examples/train/rlhf/dpo/lora.sh` 
 
-Recommended Python ≥ 3.9
+---
 
-📦 Install Dependencies
+
+## 🧰 Environment and Dependencies
+Python ≥ 3.9 is recommended. 
+
+### 📦 Install Dependencies ```bash
 pip install -r requirements.txt
+```
 
-🔐 Environment Variable Configuration
+
+### 🔐 Environment Variable Configuration ```bash
 export OPENAI_API_KEY="your_api_key_here"
 export DASHSCOPE_API_KEY="your_dashscope_key_here"
+```
 
-🚀 Quick Start
 
-Clone the repository:
+---
 
+
+## 🚀 Quick Start 
+
+**Cloning Project** ```bash
 git clone [https://github.com/girlrophy/IQEval](https://github.com/girlrophy/IQEval)
+```
+2. **Prepare the dataset**: Place the base instruction file `alpaca_data_1000.json` and DPO-related data.
+3. **Train the Planner**: Sequentially execute the LoRA and DPO training scripts.
+4. **Run the evaluation**: The system will automatically invoke each Agent to complete the full process evaluation and output to `IQEval_data/`. 
 
-Prepare datasets: Place the base instruction dataset alpaca_data_1000.json and DPO-related data.
+---
 
-Train the Planner: Execute the LoRA and DPO training scripts sequentially.
 
-Run evaluation: The system will automatically invoke each Agent to complete the full evaluation pipeline and output results to IQEval_data/.
+## 🔬 Replication and Extension Suggestions 
 
-🔬 Reproducibility and Extension Suggestions
+- **Full Process Preservation**: The I/O of each stage is recorded in `IQEval_data/` to ensure reproducibility.
+- **Customizable Expansion**: When adding new metrics or strategies, the corresponding Logic of the Agent needs to be expanded simultaneously.
+- **Domain Adaptation**: For professional fields such as healthcare and law, dedicated EvalAgents and scoring criteria can be defined. 
 
-Full-process preservation: All I/O from each stage are recorded in IQEval_data/ to ensure reproducibility.
+---
 
-Custom extensions: When adding new indicators or strategies, the corresponding Agent logic must be extended synchronously.
 
-Domain adaptation: For professional domains such as healthcare and law, domain-specific EvalAgents and scoring criteria can be defined.
+## 📬 Contact Information 
 
-📬 Contact Information
-
-If you have any questions or suggestions, please contact:
-
-GitHub Issues: https://github.com/girlrophy/IQEval/issues
-
+If you have any questions or suggestions, please contact us through the following methods: - GitHub Issues: [https://github.com/girlrophy/IQEval/issues](https://github.com/girlrophy/IQEval/issues)
 Email: girlrophy@163.com
