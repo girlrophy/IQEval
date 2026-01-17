@@ -39,7 +39,8 @@ The processing flow of IQEval is divided into four core stages, forming a closed
 
 ### 2️⃣ Evaluation Phase: BasicEvalAgent and EvalAgents 📏 
 
-#### 🔹 BasicEvalAgent (Statistics + Model Metrics) ```yaml
+#### 🔹 BasicEvalAgent (Statistics + Model Metrics)
+```yaml
 basic_eval_agent:
 statistics-based_indicators:
 - Length
@@ -62,7 +63,8 @@ batch_size: 8
 ```
 
 
-#### 🔹 EvalAgents (Metrics Based on LLMs) ```yaml
+#### 🔹 EvalAgents (Metrics Based on LLMs) 
+```yaml
 eval_agents:
 indicators:
 - Accuracy
@@ -73,7 +75,8 @@ llm_model: qwen-max, qwen-plus, qwen-turbo ```
 
 
 ### 3️⃣ Negotiation Phase: DebateAgents 🗣️
-Resolving rating discrepancies among agents through multiple rounds of negotiation. ```yaml
+Resolving rating discrepancies among agents through multiple rounds of negotiation.
+```yaml
 debate_agents:
 strategy: multi_round
 debate_round: 2-4
@@ -81,7 +84,8 @@ llm_model: qwen3-32B, qwen3-14B, qwen3-8B ```
 
 
 ### 4️⃣ Decision-making Stage: JudgeAgent ⚖️
-Based on the weights from Planner, the results of the indicators, and the records of the debates, it provides the final conclusion. ```yaml
+Based on the weights from Planner, the results of the indicators, and the records of the debates, it provides the final conclusion.
+ ```yaml
 judge_agent:
 use_planner_plan: true
 use_indicators: true
@@ -112,12 +116,14 @@ IQEval employs a two-stage training process to enhance the effectiveness of plan
 ## 🧰 Environment and Dependencies
 Python ≥ 3.9 is recommended. 
 
-### 📦 Install Dependencies ```bash
+### 📦 Install Dependencies 
+```bash
 pip install -r requirements.txt
 ```
 
 
-### 🔐 Environment Variable Configuration ```bash
+### 🔐 Environment Variable Configuration 
+```bash
 export OPENAI_API_KEY="your_api_key_here"
 export DASHSCOPE_API_KEY="your_dashscope_key_here"
 ```
@@ -128,7 +134,8 @@ export DASHSCOPE_API_KEY="your_dashscope_key_here"
 
 ## 🚀 Quick Start 
 
-**Cloning Project** ```bash
+**Cloning Project**
+```bash
 git clone [https://github.com/girlrophy/IQEval](https://github.com/girlrophy/IQEval)
 ```
 2. **Prepare the dataset**: Place the base instruction file `alpaca_data_1000.json` and DPO-related data.
