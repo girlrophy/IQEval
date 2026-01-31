@@ -1,6 +1,6 @@
 # 📊 AdaP-CoIS: An Adaptive Planner-Guided Multi-Agent Collaborative Framework for Instruction Data Selection 
 
-AdaP-CoIS is a multi-agent framework for evaluating and selecting instruction in the fine-tuning scenarios of large language models (LLMs). The system achieves efficient, interpretable, and reproducible screening of instruction data through a collaborative mechanism of four stages: planning, evaluation, negotiation, and decision-making. 
+AdaP-CoIS is an Adaptive Planner-guided multi-agent Collaborative framework for Instruction data Selection of large language models (LLMs). The system achieves efficient, interpretable, and reproducible screening of instruction data through a collaborative mechanism of four stages: planning, evaluation, negotiation, and decision-making. 
 
 ![AdaP-CoIS Overall Framework](整体框架.png)
 ---
@@ -18,14 +18,14 @@ AdaP-CoIS is a multi-agent framework for evaluating and selecting instruction in
 
 ## 🏗️ Overall System Architecture 
 
-The processing flow of IQEval is divided into four core stages, forming a closed-loop decision-making chain: 
+The processing flow of AdaP-CoIS is divided into four core stages, forming a closed-loop decision-making chain: 
 
 1. **🧭 Planning Stage (PlannerAgent)**: Parse the meta-information of the instructions and generate a customized assessment plan.
 2. **📏 Evaluation Stage (BasicEval & EvalAgents)**: Parallelly execute statistical metric calculation and LLM dimension scoring.
 3. **🗣️ Negotiation Stage (DebateAgents)**: Integrate conflicting viewpoints of different agents through a multi-strategy negotiation mechanism.
 4. **⚖️ Decision Stage (JudgeAgent)**: Synthesize evidence from the entire process and output the final quality score and grade determination. 
 
-> **Note**: All intermediate results should be uniformly stored in the `IQEval_data/` directory to ensure the transparency of the evaluation. 
+> **Note**: All intermediate results should be uniformly stored in the `AdaP-CoIS_data/` directory to ensure the transparency of the evaluation. 
 
 ---
 
@@ -94,7 +94,7 @@ use_planner_plan: true
 use_indicators: true
 use_debate_logs: true
 output:
-save_path: IQEval_data/JudgeAgent.json
+save_path: AdaP-CoIS_data/JudgeAgent.json
 ```
 
 
@@ -140,19 +140,19 @@ After installing the project, you can use the following command line tools direc
 
 ```bash
 # PlannerAgent: Generate evaluation plans
-iqeval-planner --model-path <model_path> --lora-path <lora_path> --test-file <test_file>
+adap-cois-planner --model-path <model_path> --lora-path <lora_path> --test-file <test_file>
 
 # BasicEvalAgent: Evaluate with basic indicators
-iqeval-basic --input <input_file> --output <output_file>
+adap-cois-basic --input <input_file> --output <output_file>
 
 # EvalAgents: Evaluate with LLM-based indicators
-iqeval-eval <input_file> <output_file>
+adap-cois-eval <input_file> <output_file>
 
 # DebateAgents: Resolve rating discrepancies through debate
-iqeval-debater <input_file> <output_file>
+adap-cois-debater <input_file> <output_file>
 
 # JudgeAgent: Make final decision based on all evidence
-iqeval-judge --input <input_file> --output <output_file> --log <log_file>
+adap-cois-judge --input <input_file> --output <output_file> --log <log_file>
 ```
 
 
@@ -171,11 +171,11 @@ git clone [https://github.com/girlrophy/AdaP-CoIS](https://github.com/girlrophy/
 5. **Run the evaluation**: Use the command line tools to run each Agent in sequence, or use the system's automatic invocation mechanism:
    ```bash
    # Example workflow
-   iqeval-planner --model-path <model_path> --lora-path <lora_path> --test-file data/alpaca_data_1000.json
-   iqeval-basic --input data/PlannerAgent.json --output data/BasicEvalAgent.json
-   iqeval-eval data/BasicEvalAgent.json data/EvalAgents.json
-   iqeval-debater data/EvalAgents.json data/DebateAgents.json
-   iqeval-judge --input data/DebateAgents.json --output data/JudgeAgent.json --log data/judge.log
+   adap-cois-planner --model-path <model_path> --lora-path <lora_path> --test-file data/alpaca_data_1000.json
+   adap-cois-basic --input data/PlannerAgent.json --output data/BasicEvalAgent.json
+   adap-cois-eval data/BasicEvalAgent.json data/EvalAgents.json
+   adap-cois-debater data/EvalAgents.json data/DebateAgents.json
+   adap-cois-judge --input data/DebateAgents.json --output data/JudgeAgent.json --log data/judge.log
    ``` 
 
 ---

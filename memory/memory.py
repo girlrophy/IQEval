@@ -6,7 +6,7 @@ from .embedding_util import get_embedding, cosine_similarity
 from .importance_llm import get_importance_score
 
 class MemoryStore:
-    def __init__(self, memory_file= r"D:\SelfWorkCode\IQEval\my_data\486_PlannerAgent_0709.json", decay_rate=0.01, log_file="memory_retrieval.log", result_json="memory_retrieval_results_0711.json"):
+    def __init__(self, memory_file= r"D:\SelfWorkCode\AdaP-CoIS\my_data\486_PlannerAgent_0709.json", decay_rate=0.01, log_file="memory_retrieval.log", result_json="memory_retrieval_results_0711.json"):
         self.memory_file = memory_file
         self.decay_rate = decay_rate
         self.log_file = log_file

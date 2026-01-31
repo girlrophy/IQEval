@@ -204,7 +204,7 @@ def main():
     base_model_path = args.model_path
     lora_adapter_path = args.lora_path
     test_file_path = args.test_file
-    output_file_path = args.output_file or f"IQEval_results_{datetime.now().strftime('%Y%m%d_%H%M%S')}.jsonl"
+    output_file_path = args.output_file or f"AdaP-CoIS_results_{datetime.now().strftime('%Y%m%d_%H%M%S')}.jsonl"
     
     # 确保输出目录存在
     os.makedirs(os.path.dirname(output_file_path) if os.path.dirname(output_file_path) else '.', exist_ok=True)

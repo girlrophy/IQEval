@@ -1,11 +1,11 @@
 from setuptools import setup, find_packages
 
 setup(
-    name='IQEval',
+    name='AdaP-CoIS',
     version='1.0.0',
-    author='IQEval Team',
+    author='AdaP-CoIS Team',
     author_email='',
-    description='A multi-agent system for evaluating instruction quality',
+    description='An Adaptive Planner-Guided Multi-Agent Collaborative Framework for Instruction Data Selection',
     packages=find_packages(),
     classifiers=[
         'Programming Language :: Python :: 3',

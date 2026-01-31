@@ -1,11 +1,11 @@
 import json
 
 # 读取JSON文件1（原始含 steps 的列表）
-with open(r'D:\SelfWorkCode\IQEval\my_data\486_PlannerAgent_0709.json', 'r', encoding='utf-8') as f1:
+with open(r'D:\SelfWorkCode\AdaP-CoIS\my_data\486_PlannerAgent_0709.json', 'r', encoding='utf-8') as f1:
     data1 = json.load(f1)
 
 # 读取JSON文件2（BasicEvalAgent 产出的步骤列表）
-with open(r'D:\SelfWorkCode\IQEval\my_data\486_BasicEvalAgent_0709.json', 'r', encoding='utf-8') as f2:
+with open(r'D:\SelfWorkCode\AdaP-CoIS\my_data\486_BasicEvalAgent_0709.json', 'r', encoding='utf-8') as f2:
     data2 = json.load(f2)
 
 # 两边都是列表；将 data2 按 step_id 建立映射
@@ -44,7 +44,7 @@ for item in data1 if isinstance(data1, list) else []:
                         step.setdefault('general_ind', []).append(ind2)
 
 # 输出合并结果
-with open(r'D:\SelfWorkCode\IQEval\my_data\486_BasicEvalAgent_0909-1.json', 'w', encoding='utf-8') as f3:
+with open(r'D:\SelfWorkCode\AdaP-CoIS\my_data\486_BasicEvalAgent_0909-1.json', 'w', encoding='utf-8') as f3:
     json.dump(data1, f3, ensure_ascii=False, indent=2)
 
 print("合并完成：已写入 1428_BasicEvalAgent_0909-1.json")

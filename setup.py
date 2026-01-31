@@ -6,11 +6,11 @@ with open(os.path.join(os.path.dirname(__file__), 'README.md'), 'r', encoding='u
     long_description = f.read()
 
 setup(
-    name='IQEval',
+    name='AdaP-CoIS',
     version='1.0.0',
-    author='IQEval Team',
+    author='AdaP-CoIS Team',
     author_email='',
-    description='A multi-agent system for evaluating instruction quality',
+    description='An Adaptive Planner-Guided Multi-Agent Collaborative Framework for Instruction Data Selection',
     long_description=long_description,
     long_description_content_type='text/markdown',
     url='',
@@ -85,11 +85,11 @@ setup(
     ],
     entry_points={
         'console_scripts': [
-            'iqeval-planner=PlannerAgent.IQEval-PlannerAgent:main',
-            'iqeval-basic=BasicEvalAgent.BasicEvalAgent:main',
-            'iqeval-eval=EvalAgents.EvalAgents:main',
-            'iqeval-debater=DebaterAgents.DebateAgents:main',
-            'iqeval-judge=JudgeAgent.JudgeAgent:main',
+            'adap-cois-planner=PlannerAgent.AdaP-CoIS-PlannerAgent:main',
+            'adap-cois-basic=BasicEvalAgent.BasicEvalAgent:main',
+            'adap-cois-eval=EvalAgents.EvalAgents:main',
+            'adap-cois-debater=DebaterAgents.DebateAgents:main',
+            'adap-cois-judge=JudgeAgent.JudgeAgent:main',
         ],
     },
     include_package_data=True,
