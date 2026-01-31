@@ -1,8 +1,8 @@
-# 📊 IQEval: A Fine-Tuning Instruction Selection Framework Based on Multi-Agent Adaptive Collaboration 
+# 📊 AdaP-CoIS: An Adaptive Planner-Guided Multi-Agent Collaborative Framework for Instruction Data Selection 
 
-IQEval is a multi-agent framework for evaluating and selecting instruction quality in the fine-tuning scenarios of large language models (LLMs). The system achieves efficient, interpretable, and reproducible screening of instruction data through a collaborative mechanism of four stages: planning, evaluation, negotiation, and decision-making. 
+AdaP-CoIS is a multi-agent framework for evaluating and selecting instruction in the fine-tuning scenarios of large language models (LLMs). The system achieves efficient, interpretable, and reproducible screening of instruction data through a collaborative mechanism of four stages: planning, evaluation, negotiation, and decision-making. 
 
-![IQEval Overall Framework](整体框架.png)
+![AdaP-CoIS Overall Framework](整体框架.png)
 ---
 
 
@@ -103,7 +103,7 @@ save_path: IQEval_data/JudgeAgent.json
 
 ## 🧠 Training Process of PlannerAgent (SWIFT: LoRA + DPO) 
 
-IQEval employs a two-stage training process to enhance the effectiveness of planning: 
+AdaP-CoIS employs a training process to enhance the effectiveness of planning: 
 
 ### 🔹 Phase One: Supervised Fine-Tuning (LoRA)
 **Objective**: To learn to generate well-formatted and constraint-satisfying evaluation plans.
@@ -163,19 +163,19 @@ iqeval-judge --input <input_file> --output <output_file> --log <log_file>
 
 **Cloning Project**
 ```bash
-git clone [https://github.com/girlrophy/IQEval](https://github.com/girlrophy/IQEval)
+git clone [https://github.com/girlrophy/AdaP-CoIS](https://github.com/girlrophy/AdaP-CoIS)
 ```
-2. **Prepare the dataset**: Place the base instruction file `alpaca_data_1000.json` and DPO-related data in the `IQEval_data/` directory.
+2. **Prepare the dataset**: Place the base instruction file `alpaca_data_1000.json` and DPO-related data in the `data/` directory.
 3. **Install dependencies**: Run `pip install -r requirements.txt` or `pip install -e .` for development mode.
 4. **Train the Planner**: Sequentially execute the LoRA and DPO training scripts.
 5. **Run the evaluation**: Use the command line tools to run each Agent in sequence, or use the system's automatic invocation mechanism:
    ```bash
    # Example workflow
-   iqeval-planner --model-path <model_path> --lora-path <lora_path> --test-file IQEval_data/alpaca_data_1000.json
-   iqeval-basic --input IQEval_data/PlannerAgent.json --output IQEval_data/BasicEvalAgent.json
-   iqeval-eval IQEval_data/BasicEvalAgent.json IQEval_data/EvalAgents.json
-   iqeval-debater IQEval_data/EvalAgents.json IQEval_data/DebateAgents.json
-   iqeval-judge --input IQEval_data/DebateAgents.json --output IQEval_data/JudgeAgent.json --log IQEval_data/judge.log
+   iqeval-planner --model-path <model_path> --lora-path <lora_path> --test-file data/alpaca_data_1000.json
+   iqeval-basic --input data/PlannerAgent.json --output data/BasicEvalAgent.json
+   iqeval-eval data/BasicEvalAgent.json data/EvalAgents.json
+   iqeval-debater data/EvalAgents.json data/DebateAgents.json
+   iqeval-judge --input data/DebateAgents.json --output data/JudgeAgent.json --log data/judge.log
    ``` 
 
 ---
@@ -183,8 +183,8 @@ git clone [https://github.com/girlrophy/IQEval](https://github.com/girlrophy/IQE
 
 ## 🔬 Replication and Extension Suggestions 
 
-- **Full Process Preservation**: The I/O of each stage is recorded in `IQEval_data/` to ensure reproducibility.
-- **Customizable Expansion**: When adding new metrics or strategies, the corresponding Logic of the Agent needs to be expanded simultaneously.
+- **Full Process Preservation**: The I/O of each stage is recorded in `data/` to ensure reproducibility.
+- **Customizable Expansion**: When adding new indicators or strategies, the corresponding Logic of the Agent needs to be expanded simultaneously.
 - **Domain Adaptation**: For professional fields such as healthcare and law, dedicated EvalAgents and scoring criteria can be defined. 
 
 ---
@@ -192,5 +192,5 @@ git clone [https://github.com/girlrophy/IQEval](https://github.com/girlrophy/IQE
 
 ## 📬 Contact Information 
 
-If you have any questions or suggestions, please contact us through the following methods: - GitHub Issues: [https://github.com/girlrophy/IQEval/issues](https://github.com/girlrophy/IQEval/issues)
+If you have any questions or suggestions, please contact us through the following methods: - GitHub Issues: [https://github.com/girlrophy/AdaP-CoIS/issues](https://github.com/girlrophy/AdaP-CoIS/issues)
 Email: girlrophy@163.com
